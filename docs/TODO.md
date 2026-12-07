@@ -15,7 +15,7 @@ Status as of 2026-12-07: content reviewed, Playwright tests and CI green on ever
 - [x] Baselines generated in the Playwright container (Docker, 2026-12-07); `npm test` runs in the container.
 - [x] CI workflow `.github/workflows/ci.yml` (DESIGN.md §13): `astro check` and Playwright tests in the container on every PR and on `main`, report attached on failure.
 - [x] GitHub ruleset on `main` (DESIGN.md §13, "Branch protection"): pull request required, **Tests** check required, no force push (2026-12-07).
-- [ ] Dependabot for GitHub Actions, the Playwright image and npm (keep the image tag and `@playwright/test` in step).
+- [x] Dependabot (`.github/dependabot.yml`, DESIGN.md §13): npm and GitHub Actions, weekly; the Playwright image follows `@playwright/test`.
 
 ## 3. Deployment (VPS with Coolify)
 
