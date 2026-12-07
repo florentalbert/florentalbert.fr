@@ -1,10 +1,10 @@
 # Portfolio Florent Albert — Design spec
 
-Source of truth for the design. The mockups (`docs/mockups/*.html`) and the Playwright baselines (`tests/e2e/__screenshots__/`) are **visual references**: they use inline pixel styles that must **never be copied**. The code rebuilds this look with **Tailwind CSS v4**, its classes and variables, and **HyperUI components**.
+Source of truth for the design. The Playwright baselines (`tests/e2e/__screenshots__/`) are the **visual reference**. The code builds this look with **Tailwind CSS v4**, its classes and variables, and **HyperUI components**.
 
-Mockup sizes are rounded to Tailwind's default scale (section 4): small differences of a few pixels from the mockups are expected and intentional.
+Sizes follow Tailwind's default scale (section 4), never exact pixel values.
 
-In case of conflict: this document > Playwright baselines > HTML mockups. The mockups' copy is outdated: the site's text is the reference.
+In case of conflict: this document > Playwright baselines. The site's text is the reference for the copy.
 
 ---
 
@@ -187,8 +187,6 @@ Intro (h1, two paragraphs in `Prose`) + "En bref" block under a dotted line (`dl
 ### Mentions légales (`/mentions-legales`)
 
 `prose prose-ink` block, same layout. Personal site published on a non-professional basis: no publisher address (LCEN art. 6-III-2, the host has the publisher's details).
-
-The exact texts are in the HTML mockups.
 
 ## 10. Technical rules
 
