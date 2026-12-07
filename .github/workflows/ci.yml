@@ -1,0 +1,39 @@
+# Type check, build and Playwright tests on every pull request and on main.
+# Required check for merging into main: see "Branch protection" in docs/DESIGN.md §13.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Same image as `npm test` locally: screenshot baselines depend on its system fonts.
+    # Pinned versions only (actions by commit SHA): update them together with package.json
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright test
+        env:
+          CI: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

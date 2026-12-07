@@ -15,13 +15,15 @@ Status as of 2026-12-07: content reviewed, build OK, `astro check` with no error
 - [x] Playwright tests (DESIGN.md §13): visual regression, veille content on real and test notes, accessibility, internal links. `docs/screenshots/` replaced by the Playwright baselines (2026-12-07).
 - [x] Baselines generated in the Playwright container (Docker, 2026-12-07); `npm test` runs in the container.
 - [ ] Test notes build (`tests/fixtures/veille`, `VEILLE_DIR`): trial, keep it or not.
-- [ ] CI workflow on every pull request: build, `astro check`, Playwright tests in the container, HTML report attached on failure. The non-regression check for tech watch PRs.
+- [x] CI workflow `.github/workflows/ci.yml` (DESIGN.md §13): `astro check` and Playwright tests in the container on every PR and on `main`, report attached on failure.
+- [ ] GitHub ruleset on `main` (DESIGN.md §13, "Branch protection"): pull request required, **Tests** check required, no force push.
+- [ ] Dependabot for GitHub Actions, the Playwright image and npm (keep the image tag and `@playwright/test` in step).
 - [ ] Mockups (`docs/mockups/`): copy outdated, update or delete.
 
 ## 3. Deployment (VPS with Coolify)
 
 - [ ] GitHub: create the repository and push.
-- [ ] Coolify: deploy the static `dist/` (nginx config: `docs/deploy/nginx.conf`), then CI/CD (removed on 2026-12-07).
+- [ ] Coolify: deploy the static `dist/` on every push to `main` (nginx config: `docs/deploy/nginx.conf`). CI exists (tests), deployment does not yet.
 - [ ] 301 redirects from `http://` and `www.` to `https://florentalbert.fr`, and HTTPS certificate.
 - [ ] Once online:
   - [ ] HTTP codes of `/veille` (200), `/veille/` and `/veille.html` (301), `/nope` (404);

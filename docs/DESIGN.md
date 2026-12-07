@@ -213,7 +213,7 @@ Nothing left (content reviewed on 2026-12-07).
 
 - Shared `<head>` in `BaseLayout`: canonical (except 404 as `noindex`), Open Graph (`profile` on the home page), share image `public/og-image.png` (1200 × 630), icons, `theme-color`, JSON-LD per page (shared data in `src/seo.ts`).
 - Share image and icons generated from `docs/og/` (`npm run og`): main text within the central 630 px square, 40 px from the edges.
-- Deployment: VPS with Coolify (decision of 2026-12-07), serving the static `dist/` folder produced by `npm run build`. No CI/CD for now (to be set up later).
+- Deployment: VPS with Coolify (decision of 2026-12-07), serving the static `dist/` folder produced by `npm run build`. Deployment not automated yet; CI runs the tests (§13).
 - Veille: notes are added by hand, one Markdown file per note in `src/content/veille/` (`date`, `title`, `summary`, `url`); the folder keeps a `.gitkeep` while it is empty.
 - URLs without trailing slash (`trailingSlash: 'never'`, `build.format: 'file'`). Server config: `docs/deploy/nginx.conf`.
 
@@ -226,3 +226,17 @@ Playwright (`npm test`, `playwright.config.ts`, `tests/e2e/`), run in the offici
 - **Accessibility**: axe, no violation, on every page of both builds.
 - **Internal links**: every internal link returns 200.
 - Baselines depend on the system fonts: they are generated in the container (`npm run test:update`), the same one as the CI. `npm run test:local` runs on the host browser, for debugging only: its screenshots do not match the baselines.
+
+### CI
+
+`.github/workflows/ci.yml`, on every pull request and every push to `main`: one job, **Tests**, in the Playwright container (`npm ci`, `npm run check`, `npx playwright test`). On failure, the Playwright report and the screenshot diffs are attached to the run (`playwright-report` artifact, 14 days). Versions pinned (actions by commit SHA, `ubuntu-24.04`, image tag).
+
+### Branch protection
+
+GitHub › Settings › Rules › Rulesets › New branch ruleset, target: default branch (`main`), enforcement active, no bypass:
+
+- Require a pull request before merging (0 approval: solo project);
+- Require status checks to pass: **Tests** (the check appears in the list once the workflow has run at least once), with "Require branches to be up to date before merging";
+- Block force pushes; restrict deletions.
+
+Consequence: no more direct push to `main`, every change goes through a pull request whose **Tests** check is green.
