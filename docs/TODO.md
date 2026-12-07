@@ -1,6 +1,6 @@
 # Remaining work — florentalbert.fr
 
-Status as of 2026-12-07: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected. Hosting chosen: a VPS with Coolify, not deployed yet. Last Lighthouse audit: 2026-11-25 (100/100/100/100), before the content review.
+Status as of 2026-12-07: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected. Hosting chosen: an OVH VPS-1, not deployed yet. Last Lighthouse audit: 2026-11-25 (100/100/100/100), before the content review.
 
 ## 1. Content
 
@@ -17,7 +17,7 @@ Status as of 2026-12-07: content reviewed, Playwright tests and CI green on ever
 - [x] GitHub ruleset on `main` (DESIGN.md §13, "Branch protection"): pull request required, **Tests** check required, no force push (2026-12-07).
 - [x] Dependabot (`.github/dependabot.yml`, DESIGN.md §13): npm and GitHub Actions, weekly; the Playwright image follows `@playwright/test`.
 
-## 3. Deployment (VPS with Coolify)
+## 3. Deployment (OVH VPS-1)
 
 - [x] GitHub repository `florentalbert/florentalbert.fr` (public), pushed on 2026-12-07.
 - [ ] Coolify: deploy the static `dist/` on every push to `main` (nginx config: `docs/deploy/nginx.conf`). CI exists (tests), deployment does not yet.
