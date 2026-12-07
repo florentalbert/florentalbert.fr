@@ -15,13 +15,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The Playwright image follows the pinned @playwright/test version (bumped by Dependabot)
+  playwright-version:
+    name: Playwright version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: package.json
+          sparse-checkout-cone-mode: false
+      - id: read
+        run: echo "version=$(node -p "require('./package.json').devDependencies['@playwright/test']")" >> "$GITHUB_OUTPUT"
+
   test:
     name: Tests
+    needs: playwright-version
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # Same image as `npm test` locally: screenshot baselines depend on its system fonts.
-    # Pinned versions only (actions by commit SHA): update them together with package.json
-    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    # Same image as `npm test` locally: screenshot baselines depend on its system fonts
+    container: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: npm ci
