@@ -1,6 +1,6 @@
 # Remaining work — florentalbert.fr
 
-Status as of 2026-12-07: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected. Hosting chosen: an OVH VPS-1, not deployed yet. Last Lighthouse audit: 2026-11-25 (100/100/100/100), before the content review.
+Status as of 2026-12-07: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected. Hosting chosen: an OVH VPS-1; CI publishes the Docker image, deployment by hand; server not set up yet. Last Lighthouse audit: 2026-11-25 (100/100/100/100), before the content review.
 
 ## 1. Content
 
@@ -20,7 +20,9 @@ Status as of 2026-12-07: content reviewed, Playwright tests and CI green on ever
 ## 3. Deployment (OVH VPS-1)
 
 - [x] GitHub repository `florentalbert/florentalbert.fr` (public), pushed on 2026-12-07.
-- [ ] Coolify: deploy the static `dist/` on every push to `main` (nginx config: `docs/deploy/nginx.conf`). CI exists (tests), deployment does not yet.
+- [x] Image pipeline (DESIGN.md §12): tested `dist/` → Docker image (pinned nginx) on GHCR, tags `main` and commit SHA, on every push to `main`. Image checked locally (2026-12-07).
+- [ ] VPS-1: run the `main` image (port 80, domain, HTTPS, `www.` redirect); make the GHCR package public after the first publication.
+- [ ] Later, maybe: automate the deployment.
 - [ ] 301 redirects from `http://` and `www.` to `https://florentalbert.fr`, and HTTPS certificate.
 - [ ] Once online:
   - [ ] HTTP codes of `/veille` (200), `/veille/` and `/veille.html` (301), `/nope` (404);

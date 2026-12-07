@@ -1,6 +1,6 @@
 # Florent Albert portfolio
 
-Personal portfolio site built with Astro + Tailwind CSS v4 (static, served by a VPS with Coolify; CI: Playwright tests on every pull request, deployment not set up yet).
+Personal portfolio site built with Astro + Tailwind CSS v4 (static, served by nginx on a VPS; CI: Playwright tests on every pull request, Docker image published on every push to `main`, deployed by hand).
 
 Design system and specs: @docs/DESIGN.md
 
@@ -20,5 +20,5 @@ Design system and specs: @docs/DESIGN.md
 - Spec and Claude Markdown files (`CLAUDE.md`, `docs/*.md`) in English; the site's copy stays in French.
 - Commits in English: Conventional Commits prefixed with a gitmoji (`✨ feat(veille): add notes`, `🐛 fix: …`, `📝 docs: …`).
 - Do not show modified code in replies: summarize what changed (the user reads the code directly).
-- Pinned versions only for GitHub Actions, runners and Docker images: never `latest` or a floating major tag. Actions by commit SHA with the version in a comment (`actions/checkout@<sha> # v7.0.1`), runner `ubuntu-24.04`, npm packages with an exact version for Playwright. The Playwright image tag is derived from `@playwright/test` in `package.json` (CI and `npm test`): never hard-code it. Dependabot proposes the updates (`.github/dependabot.yml`).
+- Pinned versions only for GitHub Actions, runners and Docker images: never `latest` or a floating major tag. Actions by commit SHA with the version in a comment (`actions/checkout@<sha> # v7.0.1`), runner `ubuntu-24.04`, nginx image with its exact version and Alpine release (`nginx:1.30.8-alpine3.24`), npm packages with an exact version for Playwright. The Playwright image tag is derived from `@playwright/test` in `package.json` (CI and `npm test`): never hard-code it. Dependabot proposes the updates (`.github/dependabot.yml`).
 - Run `npm test` before considering a change done. Update the baselines (`npm run test:update`) only for an intended visual change, and check the new images.

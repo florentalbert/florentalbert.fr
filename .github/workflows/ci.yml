@@ -1,4 +1,5 @@
-# Type check, build and Playwright tests on every pull request and on main.
+# Type check, build and Playwright tests on every pull request and on main;
+# on main, the tested build is published as a Docker image, deployed by hand.
 # Required check for merging into main: see "Branch protection" in docs/DESIGN.md §13.
 name: CI
 
@@ -12,7 +13,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel an image publication in progress on main
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # The Playwright image follows the pinned @playwright/test version (bumped by Dependabot)
@@ -52,3 +54,50 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
+      # The site the tests ran against (npm run build): the one that gets deployed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: site
+          path: dist/
+          retention-days: 1
+
+  publish:
+    name: Publish image
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            Dockerfile
+            .dockerignore
+            docs/deploy/nginx.conf
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: site
+          path: dist/
+      # :main is the version to deploy; :<sha> never changes, for rollbacks
+      - name: Build and push the image
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:main" .
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:main"
+      - name: Summary
+        run: |
+          {
+            echo "### Image ready to deploy"
+            echo
+            echo "\`$IMAGE:main\` (commit \`${GITHUB_SHA::7}\`, also tagged \`$GITHUB_SHA\`)."
+            echo
+            echo "Deploy it by hand (see docs/DESIGN.md §12)."
+          } >> "$GITHUB_STEP_SUMMARY"
