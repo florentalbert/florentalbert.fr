@@ -7,7 +7,6 @@ Design system and specs: @docs/DESIGN.md
 ## Visual references
 
 - `tests/e2e/__screenshots__/`: Playwright baselines, the expected rendering of each page (desktop 1280 px, mobile 390 px).
-- `docs/mockups/*.html`: static mockups, to be used only for copy and overall look. Never copy their inline styles.
 
 ## Rules
 

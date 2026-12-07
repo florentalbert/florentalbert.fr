@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Design docs and mockups are not part of the site */
+/* Docs are not part of the site */
 @source not "../../docs";
 
 @theme {
