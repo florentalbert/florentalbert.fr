@@ -1,0 +1,20 @@
+---
+// List row on a 1px dashed rule (2px is reserved for section separators):
+// label column on the left, content on the right (stacked on mobile). Use inside an <ol>/<ul>.
+interface Props {
+  // Narrow label column (1/5 instead of 1/4), e.g. dates
+  narrow?: boolean;
+}
+
+const { narrow = false } = Astro.props;
+---
+
+<li
+  class:list={[
+    'grid items-baseline gap-2 border-t border-dashed border-ink py-6 md:gap-8',
+    narrow ? 'md:grid-cols-5' : 'md:grid-cols-4',
+  ]}
+>
+  <div><slot name="label" /></div>
+  <div class:list={[narrow ? 'md:col-span-4' : 'md:col-span-3']}><slot /></div>
+</li>

@@ -1,0 +1,18 @@
+---
+// HyperUI: neobrutalism/badges #1 Base (without shadow: shadows mark interactive elements only)
+interface Props {
+  // Small uppercase label ("Cœur de métier")
+  label?: boolean;
+}
+
+const { label = false } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-block border-2 border-ink bg-paper px-3 py-1.5 font-semibold text-ink',
+    label ? 'text-xs/none uppercase' : 'text-sm/none',
+  ]}
+>
+  <slot />
+</span>

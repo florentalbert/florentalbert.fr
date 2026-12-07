@@ -1,0 +1,119 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Section from '@components/site/Section.astro';
+import Button from '@components/ui/Button.astro';
+import Card from '@components/blocks/Card.astro';
+import ExternalMark from '@components/ui/ExternalMark.astro';
+import Pagination from '@components/ui/Pagination.astro';
+import { NOTES_PER_PAGE } from '@consts';
+import { graph, person, PERSON_ID, website } from '@seo';
+import { getNotes, type Note } from '@utils/veille';
+import type { GetStaticPaths, Page } from 'astro';
+
+interface Props {
+  page: Page<Note>;
+}
+
+// /veille, /veille/2, /veille/3…
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getNotes(), { pageSize: NOTES_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+
+// "24 novembre 2026" (UTC: YAML dates have no time zone)
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+const pageSuffix = page.currentPage > 1 ? ` (page ${page.currentPage})` : '';
+
+const sources = [
+  { href: 'https://www.journalduhacker.net/', label: 'Journal du hacker' },
+  { href: 'https://news.humancoders.com/', label: 'Human Coders News' },
+  { href: 'https://www.reddit.com/r/actutech/new/', label: 'r/actutech sur Reddit' },
+  { href: 'https://next.ink/', label: 'Next.ink' },
+  { href: 'https://framablog.org/', label: 'Framablog' },
+  { href: 'https://www.anthropic.com/engineering', label: "Blog engineering d'Anthropic" },
+];
+
+// Each page is parsed alone: repeat the nodes it references
+const jsonLd = graph(
+  website,
+  {
+    '@type': 'Blog',
+    '@id': 'https://florentalbert.fr/veille#blog',
+    url: 'https://florentalbert.fr/veille',
+    name: 'Veille · Florent Albert',
+    inLanguage: 'fr-FR',
+    author: { '@id': PERSON_ID },
+  },
+  person,
+);
+---
+
+<BaseLayout
+  title={`Veille tech\u00a0: IA, craft, numérique libre${pageSuffix} · Florent Albert`}
+  jsonLd={jsonLd}
+  description={`Ce que Florent Albert lit et retient sur le développement, l'IA et le numérique\u00a0: une note courte par article${pageSuffix}.`}
+>
+  <Section hero>
+    <div class="flex flex-col gap-8 md:gap-10">
+      <div class="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="flex flex-col gap-5">
+          <h1 class="text-4xl leading-tight font-bold text-balance md:text-6xl">Veille</h1>
+          <p class="max-w-2xl font-sans text-base text-pretty md:text-lg">
+            Ce que je lis et retiens sur le développement, l'IA et le numérique. Une note courte par article.
+          </p>
+        </div>
+
+        <div class="me-1 mb-1 shrink-0">
+          <Button href="/rss.xml">Flux RSS</Button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-14 lg:flex-row lg:items-start">
+        <div class="flex min-w-0 flex-1 flex-col gap-10">
+          {
+            page.data.length > 0 ? (
+              <ul role="list" class="flex flex-col gap-8">
+                {page.data.map(({ id, data: { date, title, summary, url } }) => (
+                  <li id={id}>
+                    <Card href={url} external title={title} date={formatDate(date)} datetime={date.toISOString().slice(0, 10)} titleTag="h2">
+                      {summary}
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="border-t border-dashed border-ink pt-6 font-sans text-sm text-pretty md:text-base">
+                Les premières notes arrivent bientôt. Le flux RSS les annoncera dès leur publication.
+              </p>
+            )
+          }
+
+          <Pagination current={page.currentPage} last={page.lastPage} url={page.url} />
+        </div>
+
+        <aside class="border-t border-dashed border-ink pt-6 lg:w-84 lg:shrink-0">
+          <h2 class="font-bold">Sources que je suis</h2>
+          <ul role="list" class="mt-2 text-sm md:mt-3 md:flex md:flex-col md:gap-2 md:text-base">
+            {
+              sources.map(({ href, label }) => (
+                <li>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex min-h-11 items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:min-h-0"
+                  >
+                    <span class="underline decoration-2">{label}</span>
+                    <ExternalMark />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Section from '@components/site/Section.astro';
+import Button from '@components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Page introuvable · Florent Albert"
+  description="Cette page n'existe pas ou a été déplacée."
+  noindex
+>
+  <Section hero>
+    <div class="flex flex-col items-start gap-6">
+      <h1 class="text-4xl leading-tight font-bold text-balance md:text-6xl">Page introuvable</h1>
+      <p class="max-w-2xl font-sans text-base text-pretty md:text-lg">Cette page n'existe pas ou a été déplacée.</p>
+      <div class="me-1 mb-1">
+        <Button href="/" variant="primary">Retour à l'accueil</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+// HyperUI: neobrutalism/cards #2 Base stacked (single shadow level)
+import Badge from '@components/ui/Badge.astro';
+
+interface Props {
+  title: string;
+  badge?: string;
+}
+
+const { title, badge } = Astro.props;
+---
+
+<article class="me-1 mb-1 block border-2 border-ink bg-fill p-4 text-ink shadow-[4px_4px_0_0] shadow-ink sm:p-6">
+  {badge && <Badge label>{badge}</Badge>}
+
+  <h3 class="mt-4 text-2xl leading-tight font-bold text-balance md:text-4xl">{title}</h3>
+
+  <p class="mt-4 max-w-2xl font-sans text-sm text-pretty md:text-base">
+    <slot />
+  </p>
+</article>

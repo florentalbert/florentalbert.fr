@@ -1,0 +1,24 @@
+# Florent Albert portfolio
+
+Personal portfolio site built with Astro + Tailwind CSS v4 (static, served by a VPS with Coolify; CI/CD not set up yet).
+
+Design system and specs: @docs/DESIGN.md
+
+## Visual references
+
+- `docs/screenshots/*.png`: expected rendering of each page (desktop 1280 px, mobile 390 px).
+- `docs/mockups/*.html`: static mockups, to be used only for copy and overall look. Never copy their inline styles.
+
+## Rules
+
+- Tailwind classes and variables first; Tailwind's default scale rather than exact pixel values.
+- CSS only in `src/styles/global.css` (imports, 4 `@theme` colors, `prose-ink` utility): no other CSS file, no `<style>` in components, no `@apply`.
+- Components built from HyperUI "Neobrutalism" snippets (https://hyperui.dev/components/neobrutalism/), changed as little as possible: colors, focus, and shadow removed on non-interactive elements (see DESIGN.md).
+- One HyperUI snippet = one Astro component, with a source comment at the top; variants through props.
+- Long text: `@tailwindcss/typography` plugin (`prose prose-ink`).
+- Tailwind system fonts: `font-mono` by default, `font-sans` for paragraphs (see DESIGN.md §4).
+- Code comments in English, kept to a minimum.
+- Spec and Claude Markdown files (`CLAUDE.md`, `docs/*.md`) in English; the site's copy stays in French.
+- Commits in English: Conventional Commits prefixed with a gitmoji (`✨ feat(veille): add notes`, `🐛 fix: …`, `📝 docs: …`).
+- Do not show modified code in replies: summarize what changed (the user reads the code directly).
+- Check each page at 1280 px and 390 px against the screenshots before considering it done.

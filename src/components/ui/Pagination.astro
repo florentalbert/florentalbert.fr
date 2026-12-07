@@ -1,0 +1,65 @@
+---
+// HyperUI: neobrutalism/buttons #2 Pressed (no pagination snippet in the collection)
+interface Props {
+  current: number;
+  last: number;
+  // Undefined when the target is the current page (rendered disabled)
+  url: {
+    first?: string;
+    prev?: string;
+    next?: string;
+    last?: string;
+  };
+}
+
+const { current, last, url } = Astro.props;
+
+const steps = [
+  { href: url.first, symbol: '«', label: 'Première page' },
+  { href: url.prev, symbol: '‹', label: 'Page précédente' },
+  null,
+  { href: url.next, symbol: '›', label: 'Page suivante' },
+  { href: url.last, symbol: '»', label: 'Dernière page' },
+];
+---
+
+{
+  last > 1 && (
+    <nav aria-label="Pagination">
+      <ul role="list" class="flex flex-wrap items-center gap-2">
+        {steps.map((step) => (
+          <li>
+            {step ? (
+              <a
+                href={step.href}
+                role={step.href ? undefined : 'link'}
+                aria-disabled={step.href ? undefined : 'true'}
+                class:list={[
+                  'flex size-11 items-center justify-center border-2 text-lg font-semibold',
+                  step.href
+                    ? 'border-ink bg-paper text-ink shadow-[4px_4px_0_0] shadow-ink hover:translate-1 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
+                    : 'border-ink/40 text-ink/40',
+                ]}
+              >
+                <span aria-hidden="true">{step.symbol}</span>
+                <span class="sr-only">{step.label}</span>
+              </a>
+            ) : (
+              <span
+                aria-current="page"
+                class="flex min-h-11 items-center border-2 border-ink bg-fill px-3 font-semibold whitespace-nowrap"
+              >
+                <span aria-hidden="true" class="md:hidden">
+                  {current} / {last}
+                </span>
+                <span class="sr-only md:not-sr-only">
+                  Page {current} sur {last}
+                </span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

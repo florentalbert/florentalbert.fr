@@ -1,0 +1,47 @@
+---
+// HyperUI: neobrutalism/cards #1 Base
+import ExternalMark from '@components/ui/ExternalMark.astro';
+
+interface Props {
+  // HTML allowed (lang spans, &nbsp;)
+  title: string;
+  // Makes the whole card a link (only clickable cards get the shadow)
+  href?: string;
+  // External link: opens in a new tab, with the ↗ mark after the title
+  external?: boolean;
+  // Small uppercase label above the title (date, period)
+  date?: string;
+  datetime?: string;
+  titleTag?: 'h2' | 'h3';
+}
+
+const { title, href, external, date, datetime, titleTag: Title = 'h3' } = Astro.props;
+const Tag = href ? 'a' : 'article';
+const DateTag = datetime ? 'time' : 'span';
+---
+
+<Tag
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={[
+    'block h-full border-2 border-ink bg-paper p-4 text-ink sm:p-6',
+    href &&
+      'shadow-[4px_4px_0_0] shadow-ink hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+  ]}
+>
+  {date && <DateTag datetime={datetime} class="block text-xs/none font-bold uppercase">{date}</DateTag>}
+
+  <Title
+    class:list={[
+      'text-xl leading-tight font-bold text-pretty md:text-2xl',
+      date && 'mt-1',
+    ]}
+  >
+    <Fragment set:html={title} />{external && <> <ExternalMark /></>}
+  </Title>
+
+  <p class="mt-2 font-sans text-sm text-pretty md:text-base">
+    <slot />
+  </p>
+</Tag>

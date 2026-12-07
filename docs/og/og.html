@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Share image template (1200×630), rendered by docs/og/render.mjs to public/og-image.png.
+     Key text stays inside the central 630px square (WhatsApp/iMessage crops) and 40px from edges (X crop). -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        position: relative;
+        overflow: hidden;
+        background: #fffcf0;
+        color: #100f0f;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        -webkit-font-smoothing: antialiased;
+      }
+      .frame { position: absolute; inset: 24px; border: 4px dashed #100f0f; }
+      .logo {
+        position: absolute; left: 64px; top: 64px; width: 128px; height: 128px;
+        background: #100f0f; color: #fffcf0;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 52px; font-weight: 700;
+      }
+      .main { position: absolute; left: 290px; top: 92px; width: 560px; display: flex; flex-direction: column; gap: 22px; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 12px; width: fit-content;
+        border: 4px solid #100f0f; background: #fffcf0; padding: 10px 16px;
+        font-size: 24px; font-weight: 700; line-height: 1; box-shadow: 4px 4px 0 0 #100f0f;
+      }
+      .dot { width: 14px; height: 14px; background: #66800b; }
+      h1 { font-size: 100px; line-height: 0.95; font-weight: 700; letter-spacing: -2px; }
+      .role { font-size: 30px; line-height: 1.25; font-weight: 700; }
+      .place {
+        position: absolute; left: 290px; bottom: 72px;
+        font-size: 28px; font-weight: 700; padding-bottom: 6px; border-bottom: 6px solid #100f0f;
+      }
+      .win {
+        position: absolute; right: 76px; top: 72px; width: 252px;
+        border: 4px solid #100f0f; background: #fffcf0;
+        box-shadow: 6px 6px 0 0 #100f0f, 12px 12px 0 0 #100f0f;
+      }
+      .title {
+        background: #dad8ce; border-bottom: 4px solid #100f0f; padding: 12px;
+        display: flex; justify-content: flex-end; gap: 6px;
+      }
+      .title i { width: 18px; height: 18px; border: 4px solid #100f0f; background: #fffcf0; }
+      .photo { display: block; width: 244px; height: 410px; object-fit: none; object-position: 15% 0; image-rendering: pixelated; }
+    </style>
+  </head>
+  <body>
+    <div class="frame"></div>
+    <div class="logo">FA</div>
+
+    <div class="main">
+      <span class="badge"><span class="dot"></span>Disponible via Shodo</span>
+      <h1>Florent<br />Albert</h1>
+      <p class="role">Développeur fullstack<br /><span lang="en">Agentic AI Engineer</span></p>
+    </div>
+
+    <p class="place">Nantes · florentalbert.fr</p>
+
+    <div class="win">
+      <div class="title"><i></i><i></i></div>
+      <img class="photo" src="../../public/florent-albert.png" alt="" />
+    </div>
+  </body>
+</html>

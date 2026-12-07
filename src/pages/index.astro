@@ -1,0 +1,161 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Section from '@components/site/Section.astro';
+import StatusBadge from '@components/ui/StatusBadge.astro';
+import Button from '@components/ui/Button.astro';
+import UnderlineLink from '@components/ui/UnderlineLink.astro';
+import RetroWindow from '@components/blocks/RetroWindow.astro';
+import FeaturedCard from '@components/blocks/FeaturedCard.astro';
+import Feature from '@components/blocks/Feature.astro';
+import Row from '@components/blocks/Row.astro';
+import { CV_URL } from '@consts';
+import { graph, person, website, PERSON_ID, WEBSITE_ID } from '@seo';
+
+interface Experience {
+  date: string;
+  company: string;
+  via?: string;
+  /** HTML (lang spans) */
+  text: string;
+}
+
+const experiences: Experience[] = [
+  {
+    date: '2025 — 2026',
+    company: 'Zeenea',
+    via: 'via Shodo',
+    text: 'Connecteurs de métadonnées pour un SaaS de <span lang="en">data catalog</span>, développés avec Claude Code.',
+  },
+  {
+    date: '2022 — 2025',
+    company: 'Nickel',
+    via: 'via Shodo',
+    text: 'Lead dev fullstack sur les applis de conformité bancaire, avec roadmap technique et mentorat.',
+  },
+  {
+    date: '2016 — 2022',
+    company: 'Réseau Canopé',
+    text: "Développeur Java sur la gestion des formations enseignantes et la délégation d'authentification.",
+  },
+  {
+    date: '2015 — 2016',
+    company: 'Pôle Emploi (France Travail)',
+    via: 'via Sopra Steria',
+    text: 'Data visualisation et maintenance applicative pour une solution de prédiction de fraudes.',
+  },
+];
+
+const title = 'Florent Albert · Développeur fullstack & IA agentique à Nantes';
+
+const jsonLd = graph(
+  website,
+  {
+    '@type': 'ProfilePage',
+    '@id': 'https://florentalbert.fr/#profile',
+    url: 'https://florentalbert.fr/',
+    name: title,
+    inLanguage: 'fr-FR',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+  },
+  person,
+);
+---
+
+<BaseLayout
+  title={title}
+  description={'Développeur fullstack et Agentic AI Engineer à Nantes, disponible pour une mission : workflows multi-agents avec Claude Code, modernisation de legacy, leadership technique.'}
+  profile
+  jsonLd={jsonLd}
+>
+  <Section hero fullscreen>
+    <div class="flex items-end gap-12">
+      <div class="flex min-w-0 flex-1 flex-col items-start gap-6">
+        <h1 class="text-4xl leading-tight font-bold text-balance md:text-6xl">Florent Albert</h1>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <p class="text-lg font-bold md:text-2xl">
+            <span class="block">Développeur fullstack</span>
+            <span class="block" lang="en">Agentic AI Engineer</span>
+          </p>
+          <StatusBadge>Disponible pour une mission via Shodo</StatusBadge>
+        </div>
+
+        <p class="max-w-xl font-sans text-base text-pretty md:text-lg">
+          Fullstack depuis 10 ans, ex-lead dev chez Nickel. Je conçois des workflows multi-agents avec Claude Code,
+          cadrés par les specs et le craft&nbsp;: des incidents analysés en 2&nbsp;h au lieu d'une semaine.
+        </p>
+
+        <div class="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-4">
+          <div class="me-1 mb-1">
+            <Button href="#contact" variant="primary">Me contacter</Button>
+          </div>
+          <UnderlineLink href={CV_URL} newTab>Voir mon CV<span class="sr-only"> (PDF, 860 Ko, nouvel onglet)</span></UnderlineLink>
+        </div>
+      </div>
+
+      <figure class="hidden w-117 shrink-0 lg:block">
+        <RetroWindow title="florent-albert.png" flush raised>
+          <img
+            src="/florent-albert.png"
+            alt="Portrait de Florent Albert en dithering"
+            width="456"
+            height="548"
+            fetchpriority="high"
+            class="w-full [image-rendering:pixelated]"
+          />
+        </RetroWindow>
+        <figcaption class="mt-2 text-xs">Photo ©ObjectifPro/RemyChautard</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section divider id="expertises">
+    <h2 class="mb-10 text-3xl leading-tight font-bold text-balance md:text-5xl">Expertises</h2>
+
+    <ul role="list" class="grid gap-10 md:grid-cols-2">
+      <li class="md:col-span-2">
+        <FeaturedCard title="Développement agentique" badge="Cœur de métier">
+          Intégrer Claude Code et le <span lang="en">spec-driven development</span> dans le cycle de développement&nbsp;:
+          livrer plus vite ce dont le produit a besoin, sans sacrifier la qualité.
+        </FeaturedCard>
+      </li>
+
+      <li>
+        <Feature title="Modernisation de legacy">
+          Migrations techniques et de données, refactoring et décommissionnement de systèmes existants.
+        </Feature>
+      </li>
+
+      <li>
+        <Feature title="Leadership technique">
+          Roadmap, décisions d'architecture et mentorat, avec une culture craft (<span lang="en">Elegant Objects</span>, DDD, tests).
+        </Feature>
+      </li>
+    </ul>
+  </Section>
+
+  <Section divider id="experiences">
+    <h2 class="mb-10 text-3xl leading-tight font-bold text-balance md:text-5xl">Expériences</h2>
+
+    <ol role="list">
+      {
+        experiences.map(({ date, company, via, text }) => (
+          <Row narrow>
+            <span slot="label" class="text-sm font-bold uppercase">
+              {date}
+            </span>
+            <h3 class="text-xl leading-tight font-bold text-balance md:text-2xl">{company}</h3>
+            {via && <p class="mt-1 text-sm">{via}</p>}
+            <p class="mt-2 max-w-2xl font-sans text-sm text-pretty md:text-base" set:html={text} />
+          </Row>
+        ))
+      }
+    </ol>
+
+    <ul role="list" class="mt-10 flex flex-wrap gap-3">
+      <li><UnderlineLink href={CV_URL} newTab>Le détail dans mon CV<span class="sr-only"> (PDF, 860 Ko, nouvel onglet)</span></UnderlineLink></li>
+      <li><UnderlineLink href="/veille">Ma veille technique</UnderlineLink></li>
+    </ul>
+  </Section>
+</BaseLayout>

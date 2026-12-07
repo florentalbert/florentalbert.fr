@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil · mobile — maquette</title>
+<style>
+body{margin:0;background:#FFFCF0}
+a{color:#100F0F}a:hover{color:#100F0F}
+[data-underline]{position:relative;display:inline-block;padding:12px 16px;font-weight:700;text-decoration:none;color:#100F0F}
+[data-underline]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#100F0F}
+[data-underline] span{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div style="width: 390px; box-sizing: border-box; background: #FFFCF0; color: #100F0F; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; display: flex; flex-direction: column; min-height: 100vh">
+
+<header style="border-bottom: 2px dashed #100F0F; padding: 0 16px">
+<nav aria-label="Navigation principale" style="display: flex; justify-content: space-between; min-height: 64px">
+<a href="accueil-desktop.html" aria-label="FA, accueil" style="background: #100F0F; color: #FFFCF0; font-size: 22px; font-weight: 700; text-decoration: none; width: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: -2px">FA</a>
+<ul style="display: flex; gap: 4px; margin: 0 0 -2px; padding: 0; list-style: none">
+<li style="display: flex"><a href="veille-desktop.html" style="display: flex; align-items: center; padding: 0 12px; border: 2px solid transparent; font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: none">Veille</a></li>
+<li style="display: flex"><a href="a-propos-desktop.html" style="display: flex; align-items: center; padding: 0 12px; border: 2px solid transparent; font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: none">À propos</a></li>
+</ul>
+</nav>
+</header>
+
+<section style="padding: 40px 16px 48px; display: flex; flex-direction: column; gap: 20px">
+<span style="display: inline-flex; align-items: center; gap: 8px; width: fit-content; border: 2px solid #100F0F; padding: 6px 10px; font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 2px 2px 0 0 #100F0F"><span aria-hidden="true" style="width: 8px; height: 8px; background: #66800B; display: block"></span>Disponible pour une nouvelle mission</span>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 40px; font-weight: 700; line-height: 1.05">Florent Albert</h1>
+<p style="margin: 0; font-size: 18px; font-weight: 700">Développeur fullstack · Lead dev</p>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">10+ ans entre banque, SaaS data et secteur public. Je développe avec Claude Code en spec-driven development, sans lâcher le TDD.</p>
+<ul style="display: flex; flex-direction: column; gap: 16px; margin: 4px 4px 0 0; padding: 0; list-style: none">
+<li><a href="#contact" style="display: block; text-align: center; border: 2px solid #100F0F; background: #DAD8CE; padding: 14px 20px; font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 0 #100F0F">Me contacter</a></li>
+<li><a href="#" style="display: block; text-align: center; border: 2px solid #100F0F; background: #FFFCF0; padding: 14px 20px; font-weight: 700; text-decoration: none; box-shadow: 4px 4px 0 0 #100F0F">Voir mon CV</a></li>
+</ul>
+<ul style="display: flex; justify-content: center; gap: 16px; margin: 0; padding: 0; list-style: none; font-size: 14px">
+<li><a data-underline="" href="#"><span>GitHub</span></a></li>
+<li><a data-underline="" href="#"><span>LinkedIn</span></a></li>
+</ul>
+</section>
+
+<section id="expertises" style="border-top: 2px dashed #100F0F; padding: 48px 16px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1">Expertises</h2>
+<article style="margin: 0 12px 12px 0; border: 2px solid #100F0F; background: #DAD8CE; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 4px 4px 0 0 #100F0F, 8px 8px 0 0 #100F0F, 12px 12px 0 0 #100F0F">
+<span style="width: fit-content; border: 2px solid #100F0F; background: #FFFCF0; padding: 5px 10px; font-size: 11px; font-weight: 700; line-height: 1; text-transform: uppercase; box-shadow: 2px 2px 0 0 #100F0F">01 · Cœur de métier</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.15">Développement assisté par IA</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Intégrer Claude Code et le spec-driven development dans le cycle de développement, sans sacrifier la qualité.</p>
+</article>
+<article style="margin-right: 4px; border: 2px solid #100F0F; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 0 #100F0F">
+<span style="width: fit-content; border: 2px solid #100F0F; padding: 5px 10px; font-size: 11px; font-weight: 700; line-height: 1; box-shadow: 2px 2px 0 0 #100F0F">02</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2">Modernisation de legacy</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Migrations, refactoring et décommissionnement de systèmes existants.</p>
+</article>
+<article style="margin-right: 4px; border: 2px solid #100F0F; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 0 #100F0F">
+<span style="width: fit-content; border: 2px solid #100F0F; padding: 5px 10px; font-size: 11px; font-weight: 700; line-height: 1; box-shadow: 2px 2px 0 0 #100F0F">03</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.2">Leadership technique</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Roadmap, décisions d'architecture et mentorat, avec une culture craft (TDD, DDD).</p>
+</article>
+</section>
+
+<section id="experiences" style="border-top: 2px dashed #100F0F; padding: 48px 16px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1">Expériences</h2>
+<ol style="display: flex; flex-direction: column; gap: 24px; margin: 0 4px 0 0; padding: 0; list-style: none">
+<li style="border: 2px solid #100F0F; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 0 #100F0F">
+<span style="font-size: 12px; line-height: 1; font-weight: 700; text-transform: uppercase">2025 — 2026</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Zeenea</h3>
+<span style="font-size: 13px">via Shodo</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Connecteurs de métadonnées pour un SaaS de data catalog, développés avec Claude Code.</p>
+</li>
+<li style="border: 2px solid #100F0F; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 0 #100F0F">
+<span style="font-size: 12px; line-height: 1; font-weight: 700; text-transform: uppercase">2022 — 2025</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Nickel</h3>
+<span style="font-size: 13px">via Shodo</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Lead dev fullstack sur les applis de conformité bancaire, avec roadmap technique et mentorat.</p>
+</li>
+<li style="border: 2px solid #100F0F; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 0 #100F0F">
+<span style="font-size: 12px; line-height: 1; font-weight: 700; text-transform: uppercase">2016 — 2022</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Réseau Canopé</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Développeur Java sur la gestion des formations enseignantes et la délégation d'authentification.</p>
+</li>
+<li style="border: 2px solid #100F0F; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 0 #100F0F">
+<span style="font-size: 12px; line-height: 1; font-weight: 700; text-transform: uppercase">2015 — 2016</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Pôle Emploi</h3>
+<span style="font-size: 13px">via Sopra Steria</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Data visualisation et maintenance applicative pour une solution de prédiction de fraudes.</p>
+</li>
+</ol>
+<div><a data-underline="" href="#"><span>Le détail dans mon CV →</span></a></div>
+</section>
+
+<footer id="contact" style="margin-top: auto; background: #100F0F; color: #FFFCF0; padding: 32px 16px 20px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2">Une mission, un projet ?</h2>
+<a href="mailto:[TON EMAIL]" style="margin: 0 4px 4px 0; border: 2px solid #FFFCF0; background: #100F0F; color: #FFFCF0; padding: 12px 16px; font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; box-shadow: 4px 4px 0 0 #FFFCF0">[TON EMAIL]</a>
+</div>
+<div style="border-top: 2px dashed #FFFCF0; padding-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px">
+<nav aria-label="Liens de pied de page" style="display: flex; flex-wrap: wrap; gap: 0 20px">
+<a href="#" style="color: #FFFCF0; padding: 10px 0">GitHub</a>
+<a href="#" style="color: #FFFCF0; padding: 10px 0">LinkedIn</a>
+<a href="#" style="color: #FFFCF0; padding: 10px 0">Mentions légales</a>
+</nav>
+<span>© 2026 Florent Albert · Nantes · Auto-hébergé</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

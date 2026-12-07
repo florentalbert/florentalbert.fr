@@ -1,0 +1,24 @@
+---
+interface Props {
+  hero?: boolean;
+  // Dashed separator above the section
+  divider?: boolean;
+  // From lg (photo visible): fills the first screen below the 4rem header (capped at 48rem), content at the bottom
+  fullscreen?: boolean;
+  id?: string;
+}
+
+const { hero = false, divider = false, fullscreen = false, id } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    divider && 'border-t-2 border-dashed border-ink',
+    fullscreen && 'lg:flex lg:min-h-[min(calc(100svh-4rem),48rem)] lg:flex-col lg:justify-end',
+  ]}
+>
+  <div class:list={['mx-auto w-full max-w-6xl px-4 md:px-8', hero ? 'py-10 md:py-18' : 'py-12 md:py-20']}>
+    <slot />
+  </div>
+</section>

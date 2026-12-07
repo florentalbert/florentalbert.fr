@@ -1,0 +1,45 @@
+---
+// HyperUI: neobrutalism/tabs #1 Base
+import { currentPath } from '@utils/path';
+
+const links = [
+  { href: '/veille', label: 'Veille' },
+  { href: '/a-propos', label: 'À propos' },
+];
+
+const path = currentPath(Astro.url);
+// Sub-pages (/veille/2) keep their section tab active
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="border-b-2 border-dashed border-ink">
+  <nav aria-label="Navigation principale" class="mx-auto flex max-w-6xl justify-between px-4 md:px-8">
+    <a
+      href="/"
+      aria-label="FA, accueil"
+      aria-current={path === '' ? 'page' : undefined}
+      class="-mb-0.5 flex size-16 items-center justify-center bg-ink text-2xl font-bold text-paper focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-paper print:bg-paper print:text-ink"
+    >
+      FA
+    </a>
+
+    <ul role="list" class="-mb-0.5 flex">
+      {
+        links.map(({ href, label }) => (
+          <li class="flex">
+            <a
+              href={href}
+              aria-current={path === href ? 'page' : isActive(href) ? 'true' : undefined}
+              class:list={[
+                'flex min-h-11 items-center border-2 px-6 py-2 text-sm font-semibold text-ink uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+                isActive(href) ? 'border-ink bg-fill' : 'border-transparent hover:bg-ink hover:text-paper',
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

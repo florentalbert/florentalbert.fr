@@ -1,0 +1,18 @@
+---
+// HyperUI: neobrutalism/buttons #4 Underlined
+interface Props {
+  href: string;
+  newTab?: boolean;
+}
+
+const { href, newTab } = Astro.props;
+---
+
+<a
+  href={href}
+  target={newTab ? '_blank' : undefined}
+  rel={newTab ? 'noopener' : undefined}
+  class="relative inline-block min-h-11 bg-paper px-5 py-3 font-semibold text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-ink hover:text-paper hover:after:h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+>
+  <span class="relative z-10"><slot /></span>
+</a>

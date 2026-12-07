@@ -1,0 +1,26 @@
+---
+// HyperUI: neobrutalism/buttons #2 Pressed
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'footer';
+}
+
+const { href, variant = 'secondary' } = Astro.props;
+
+const variants = {
+  primary: 'border-ink bg-fill text-ink shadow-ink focus-visible:outline-ink',
+  secondary: 'border-ink bg-paper text-ink shadow-ink focus-visible:outline-ink',
+  footer:
+    'border-paper bg-ink text-paper shadow-paper focus-visible:outline-paper print:border-ink print:bg-paper print:text-ink print:shadow-ink',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'block min-h-11 border-2 px-5 py-3 text-center font-semibold shadow-[4px_4px_0_0] hover:translate-1 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2',
+    variants[variant],
+  ]}
+>
+  <slot />
+</a>

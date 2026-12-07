@@ -1,0 +1,13 @@
+---
+// Plain, non-interactive text block on a 1px dashed rule (no border, no shadow)
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="border-t border-dashed border-ink pt-6">
+  <h3 class="text-xl leading-tight font-bold text-balance md:text-2xl">{title}</h3>
+  <p class="mt-2 font-sans text-sm text-pretty md:text-base"><slot /></p>
+</div>

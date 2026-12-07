@@ -1,0 +1,180 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Section from '@components/site/Section.astro';
+import RetroWindow from '@components/blocks/RetroWindow.astro';
+import StatusBadge from '@components/ui/StatusBadge.astro';
+import Badge from '@components/ui/Badge.astro';
+import Row from '@components/blocks/Row.astro';
+import Prose from '@components/blocks/Prose.astro';
+import { graph, person, PERSON_ID, website, WEBSITE_ID } from '@seo';
+
+interface Info {
+  label: string;
+  value: string;
+}
+
+interface Principle {
+  title: string;
+  /** HTML (lang spans, &nbsp;) */
+  text: string;
+}
+
+const infos: Info[] = [
+  { label: 'Basé à', value: 'Nantes' },
+  { label: 'Expérience', value: '10+ ans, dont 3 ans et demi de lead dev' },
+  { label: 'Formation', value: 'Master 2 Informatique, Université de Poitiers (2015)' },
+];
+
+const principles: Principle[] = [
+  {
+    title: 'Construire le harnais',
+    text: 'Avant de confier du code à un agent, je construis son cadre&nbsp;: specs, tests à tous les niveaux, du unitaire à l\'acceptation, conventions et outillage. C\'est le <span lang="en">harness engineering</span>.',
+  },
+  {
+    title: "L'IA accélère, l'humain décide",
+    text: 'Claude Code accélère, il ne décide pas. La revue croise agents et humains, la décision reste humaine.',
+  },
+  {
+    title: 'Du code qui se lit',
+    text: '<span lang="en">Clean code</span>, DDD tactique et <span lang="en">Elegant Objects</span>&nbsp;: le métier doit se lire dans le code.',
+  },
+  {
+    title: 'Transmettre',
+    text: 'Mentorat de juniors, <span lang="en">pair</span> et <span lang="en">ensemble programming</span>, micro-formations et ateliers en conférence.',
+  },
+  {
+    title: 'Expliciter les implicites',
+    text: "Analyser le legacy et écrire la documentation qui manque, avec l'IA pour aller plus vite.",
+  },
+];
+
+const conferences: string[] = ['MiXiT', 'SnowCamp', 'Devoxx France', 'DevLille', 'BreizhCamp', 'DevFest'];
+
+const setup: Info[] = [
+  { label: 'Systèmes', value: 'Fedora Linux, Windows' },
+  { label: 'Java / Spring', value: 'IntelliJ IDEA' },
+  { label: 'TypeScript / Astro', value: 'Visual Studio Code' },
+  { label: 'IA', value: 'Claude Code, Gemini' },
+  { label: "Terminal d'agents", value: 'herdr' },
+  { label: 'Hébergement', value: 'Auto-hébergé sur OVH avec Coolify' },
+];
+
+const title = 'À propos : parcours et méthode · Florent Albert';
+
+// Each page is parsed alone: repeat the nodes it references
+const jsonLd = graph(
+  website,
+  {
+    '@type': 'AboutPage',
+    '@id': 'https://florentalbert.fr/a-propos#page',
+    url: 'https://florentalbert.fr/a-propos',
+    name: title,
+    inLanguage: 'fr-FR',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+  },
+  person,
+);
+---
+
+<BaseLayout
+  title={title}
+  jsonLd={jsonLd}
+  description="Parcours, méthode de travail et conférences de Florent Albert, développeur fullstack et Agentic AI Engineer à Nantes."
+>
+  <Section hero>
+    <div class="flex flex-col gap-14 lg:flex-row lg:items-start">
+      <div class="flex min-w-0 flex-1 flex-col gap-6">
+        <h1 class="text-4xl leading-tight font-bold text-balance md:text-6xl">À propos</h1>
+        <Prose>
+          <p>
+            Je développe depuis 2015&nbsp;: Java dans le secteur public, puis fullstack dans la fintech, où je suis
+            devenu lead dev. Ce qui fait avancer une équipe&nbsp;: un métier compris de tous, des tests fiables, un code
+            qu'on ose modifier.
+          </p>
+          <p>
+            Aujourd'hui, j'intègre les agents IA au travail des équipes, avec la même exigence. Chez Zeenea, j'ai
+            travaillé avec Claude Code en <span lang="en">spec-driven development</span>&nbsp;: la spec fixe
+            l'intention, les tests vérifient, l'humain tranche. C'est ce cadre que j'apporte en mission, et que je partage
+            en conférence.
+          </p>
+        </Prose>
+      </div>
+
+      <aside class="border-t border-dashed border-ink pt-6 lg:w-84 lg:shrink-0">
+        <h2 class="text-xs font-bold uppercase">En bref</h2>
+        <dl class="mt-4 flex flex-col gap-4 text-sm md:text-base">
+          {
+            infos.map(({ label, value }) => (
+              <div class="flex flex-col gap-1">
+                <dt class="font-bold">{label}</dt>
+                <dd class="font-sans">{value}</dd>
+              </div>
+            ))
+          }
+          <div class="flex flex-col items-start gap-2">
+            <dt class="font-bold">Statut</dt>
+            <dd><StatusBadge>Disponible via Shodo</StatusBadge></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </Section>
+
+  <Section divider>
+    <h2 class="mb-10 text-3xl leading-tight font-bold text-balance md:text-5xl">Comment je travaille</h2>
+
+    <ul role="list">
+      {
+        principles.map(({ title, text }) => (
+          <Row>
+            <h3 slot="label" class="text-xl leading-tight font-bold text-balance md:text-2xl">
+              {title}
+            </h3>
+            <p class="max-w-2xl font-sans text-sm text-pretty md:text-base" set:html={text} />
+          </Row>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section divider>
+    <div class="grid gap-12 md:gap-20 lg:grid-cols-2 lg:items-start lg:gap-14">
+      <div class="flex flex-col gap-5">
+        <h2 class="text-3xl leading-tight font-bold text-balance md:text-5xl">En conférence</h2>
+        <p class="font-sans text-base text-pretty md:text-lg">
+          En 2025, j'ai animé un atelier Astro dans plusieurs conférences. On me croise aussi à Paris Web, à Nantes
+          Craft et dans les meetups locaux.
+        </p>
+        <ul role="list" class="flex flex-wrap gap-3">
+          {conferences.map((name) => <li><Badge>{name}</Badge></li>)}
+        </ul>
+      </div>
+
+      <div class="-mx-4 border-t-2 border-dashed border-ink px-4 pt-12 md:-mx-8 md:px-8 md:pt-20 lg:mx-0 lg:border-t-0 lg:px-0 lg:pt-0">
+        <h2 class="mb-10 text-3xl leading-tight font-bold text-balance md:text-5xl lg:sr-only">Mon setup</h2>
+
+        <RetroWindow title="setup.txt">
+          <dl class="text-sm md:text-base">
+            {
+              setup.map(({ label, value }) => (
+                <div class="grid gap-1 border-t border-dashed border-ink py-3 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-2 sm:gap-4">
+                  <dt class="font-bold">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </RetroWindow>
+      </div>
+    </div>
+  </Section>
+
+  <Section divider>
+    <h2 class="mb-6 text-3xl leading-tight font-bold text-balance md:text-5xl">Hors du code</h2>
+    <p class="max-w-3xl font-sans text-base text-pretty md:text-lg">
+      Je joue de la basse (le metal d'abord, le funk et le jazz ensuite), je fais de la musculation, et je
+      m'intéresse de près à la souveraineté numérique&nbsp;: outils européens et libres, auto-hébergement.
+    </p>
+  </Section>
+</BaseLayout>

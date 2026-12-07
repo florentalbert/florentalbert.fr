@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Section from '@components/site/Section.astro';
+import Prose from '@components/blocks/Prose.astro';
+import { EMAIL } from '@consts';
+---
+
+<BaseLayout title="Mentions légales · Florent Albert" description="Mentions légales du site de Florent Albert.">
+  <Section hero>
+    <h1 class="mb-10 text-4xl leading-tight font-bold text-balance md:text-6xl">Mentions légales</h1>
+
+    <Prose>
+      <h2>Éditeur</h2>
+      <p>
+        Florent Albert<br />
+        Contact&nbsp;: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </p>
+      <p>Directeur de la publication&nbsp;: Florent Albert.</p>
+      <p>
+        Site personnel édité à titre non professionnel. Conformément à l'article 6-III-2 de la loi pour la confiance
+        dans l'économie numérique (LCEN), les coordonnées de l'éditeur ont été communiquées à l'hébergeur.
+      </p>
+
+      <h2>Hébergement</h2>
+      <p>Site auto-hébergé sur un serveur loué à OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone&nbsp;: +33&nbsp;9&nbsp;72&nbsp;10&nbsp;10&nbsp;07.</p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni aucun service tiers&nbsp;: tout
+        est servi par le serveur du site.
+      </p>
+      <p>
+        Comme tout serveur web, il enregistre des journaux techniques (adresse IP, date, page demandée, navigateur),
+        utilisés uniquement pour la sécurité et le bon fonctionnement du site et conservés pour une durée limitée.
+      </p>
+      <p>
+        Si vous m'écrivez par e-mail, votre adresse et votre message ne servent qu'à vous répondre. Conformément au
+        RGPD, vous pouvez demander l'accès à ces données, leur rectification ou leur suppression en écrivant
+        à <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, et introduire une réclamation auprès de la CNIL.
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        Les textes de ce site sont la propriété de Florent Albert, sauf mention contraire. Photo de portrait&nbsp;:
+        ©ObjectifPro/RemyChautard. Les composants d'interface sont adaptés de HyperUI (licence MIT).
+      </p>
+    </Prose>
+  </Section>
+</BaseLayout>
