@@ -12,7 +12,11 @@ Status as of 2026-12-07: content reviewed, build OK, `astro check` with no error
 
 ## 2. Tests
 
-- [ ] Visual tests: Playwright screenshots at 1280 and 390 px, then refresh `docs/screenshots/` and the mockups' copy (they still show the old texts and the placeholder notes).
+- [x] Playwright tests (DESIGN.md §13): visual regression, veille content on real and test notes, accessibility, internal links. `docs/screenshots/` replaced by the Playwright baselines (2026-12-07).
+- [x] Baselines generated in the Playwright container (Docker, 2026-12-07); `npm test` runs in the container.
+- [ ] Test notes build (`tests/fixtures/veille`, `VEILLE_DIR`): trial, keep it or not.
+- [ ] CI workflow on every pull request: build, `astro check`, Playwright tests in the container, HTML report attached on failure. The non-regression check for tech watch PRs.
+- [ ] Mockups (`docs/mockups/`): copy outdated, update or delete.
 
 ## 3. Deployment (VPS with Coolify)
 

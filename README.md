@@ -16,6 +16,8 @@ npm run dev      # http://localhost:4321
 npm run check    # astro check
 npm run build    # static site in dist/
 npm run og       # share image and icons (needs Chrome)
+npm test         # Playwright in its Docker container: visual regression, veille content, accessibility
+npm run test:update   # new screenshot baselines (intended visual change only)
 ```
 
 ## Docs
@@ -30,4 +32,4 @@ The code is under the [MIT License](LICENSE). UI components are adapted from [Hy
 The content is **not** covered by this license, all rights reserved:
 
 - the site's texts (copy in `src/`) and the CV (`public/cv-florent-albert.pdf`);
-- the photo and every image derived from it (`public/*.png`, `public/favicon.ico`, `docs/photo/`, `docs/readme-home.png`, `docs/screenshots/`): photo ©ObjectifPro/RemyChautard.
+- the photo and every image derived from it (`public/*.png`, `public/favicon.ico`, `docs/photo/`, `docs/readme-home.png`, `tests/e2e/__screenshots__/`): photo ©ObjectifPro/RemyChautard.

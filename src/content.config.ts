@@ -5,7 +5,8 @@ import { z } from 'astro/zod';
 // One Markdown file per note; the file name is the stable id used in the RSS feed.
 // A note without date, title or url is not published (see getNotes).
 const veille = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/content/veille' }),
+  // VEILLE_DIR: fixed test notes for the visual tests (tests/fixtures/veille)
+  loader: glob({ pattern: '*.md', base: process.env.VEILLE_DIR ?? 'src/content/veille' }),
   schema: z.object({
     date: z.coerce.date().optional(),
     // HTML allowed (lang spans, &nbsp;)

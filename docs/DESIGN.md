@@ -1,10 +1,10 @@
 # Portfolio Florent Albert — Design spec
 
-Source of truth for the design. The mockups (`docs/mockups/*.html`) and screenshots (`docs/screenshots/*.png`) are **visual references**: they use inline pixel styles that must **never be copied**. The code rebuilds this look with **Tailwind CSS v4**, its classes and variables, and **HyperUI components**.
+Source of truth for the design. The mockups (`docs/mockups/*.html`) and the Playwright baselines (`tests/e2e/__screenshots__/`) are **visual references**: they use inline pixel styles that must **never be copied**. The code rebuilds this look with **Tailwind CSS v4**, its classes and variables, and **HyperUI components**.
 
-Mockup sizes are rounded to Tailwind's default scale (section 4): small differences of a few pixels from the screenshots are expected and intentional.
+Mockup sizes are rounded to Tailwind's default scale (section 4): small differences of a few pixels from the mockups are expected and intentional.
 
-In case of conflict: this document > screenshots > HTML mockups.
+In case of conflict: this document > Playwright baselines > HTML mockups. The mockups' copy is outdated: the site's text is the reference.
 
 ---
 
@@ -216,3 +216,13 @@ Nothing left (content reviewed on 2026-12-07).
 - Deployment: VPS with Coolify (decision of 2026-12-07), serving the static `dist/` folder produced by `npm run build`. No CI/CD for now (to be set up later).
 - Veille: notes are added by hand, one Markdown file per note in `src/content/veille/` (`date`, `title`, `summary`, `url`); the folder keeps a `.gitkeep` while it is empty.
 - URLs without trailing slash (`trailingSlash: 'never'`, `build.format: 'file'`). Server config: `docs/deploy/nginx.conf`.
+
+## 13. Tests
+
+Playwright (`npm test`, `playwright.config.ts`, `tests/e2e/`), run in the official Playwright container (Docker, or Podman with `CONTAINER=podman`), against two builds served by `astro preview`: the real site (port 4400) and a build with fixed test notes (`VEILLE_DIR=tests/fixtures/veille`, `dist-fixtures/`, port 4401).
+
+- **Visual regression**: full-page screenshots at 1280 and 390 px of `/`, `/a-propos`, `/mentions-legales` and the 404, compared with the baselines in `tests/e2e/__screenshots__/`. `/veille` changes with every note: its screenshots (pages 1 and 2) use the test notes only.
+- **Veille content**, on the real notes and on the test notes: one card per published note, in order, 10 per page, article opened in a new tab; RSS feed with one item per note, linked to the right page.
+- **Accessibility**: axe, no violation, on every page of both builds.
+- **Internal links**: every internal link returns 200.
+- Baselines depend on the system fonts: they are generated in the container (`npm run test:update`), the same one as the CI. `npm run test:local` runs on the host browser, for debugging only: its screenshots do not match the baselines.

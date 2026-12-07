@@ -6,7 +6,7 @@ Design system and specs: @docs/DESIGN.md
 
 ## Visual references
 
-- `docs/screenshots/*.png`: expected rendering of each page (desktop 1280 px, mobile 390 px).
+- `tests/e2e/__screenshots__/`: Playwright baselines, the expected rendering of each page (desktop 1280 px, mobile 390 px).
 - `docs/mockups/*.html`: static mockups, to be used only for copy and overall look. Never copy their inline styles.
 
 ## Rules
@@ -21,4 +21,4 @@ Design system and specs: @docs/DESIGN.md
 - Spec and Claude Markdown files (`CLAUDE.md`, `docs/*.md`) in English; the site's copy stays in French.
 - Commits in English: Conventional Commits prefixed with a gitmoji (`✨ feat(veille): add notes`, `🐛 fix: …`, `📝 docs: …`).
 - Do not show modified code in replies: summarize what changed (the user reads the code directly).
-- Check each page at 1280 px and 390 px against the screenshots before considering it done.
+- Run `npm test` before considering a change done. Update the baselines (`npm run test:update`) only for an intended visual change, and check the new images.
