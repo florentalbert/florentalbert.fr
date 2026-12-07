@@ -211,9 +211,12 @@ Nothing left (content reviewed on 2026-12-07).
 
 - Shared `<head>` in `BaseLayout`: canonical (except 404 as `noindex`), Open Graph (`profile` on the home page), share image `public/og-image.png` (1200 × 630), icons, `theme-color`, JSON-LD per page (shared data in `src/seo.ts`).
 - Share image and icons generated from `docs/og/` (`npm run og`): main text within the central 630 px square, 40 px from the edges.
-- Deployment: VPS with Coolify (decision of 2026-12-07), serving the static `dist/` folder produced by `npm run build`. Deployment not automated yet; CI runs the tests (§13).
+- Deployment: OVH VPS-1 (decision of 2026-12-07). **Nothing is built on the server**: on every push to `main`, the CI (§13) tests the site, then the **Publish image** job puts the tested `dist/` (`site` artifact of the **Tests** job) into a Docker image (`Dockerfile`: pinned nginx + `docs/deploy/nginx.conf`) and pushes it to GHCR with two tags: `main` (latest tested version, the one the server runs) and the commit SHA (never changes, for rollbacks). The run summary gives the commit to deploy.
+- **Deploying is manual** (decision of 2026-12-07): once the run on `main` is green, redeploy on the server, which pulls the image currently tagged `main`. Rollback: run the image tagged with an older commit SHA, then go back to `main` for the next version.
+- Server setup (once): container from `ghcr.io/florentalbert/florentalbert.fr:main`, port 80, domain `florentalbert.fr` with HTTPS and the `www.` redirect. The GHCR package must be public (GitHub › Packages › package settings), or the server needs registry credentials.
+- Local check of the image: `npm run build && docker build -t florentalbert.fr . && docker run --rm -p 8080:80 florentalbert.fr`.
 - Veille: notes are added by hand, one Markdown file per note in `src/content/veille/` (`date`, `title`, `summary`, `url`); the folder keeps a `.gitkeep` while it is empty.
-- URLs without trailing slash (`trailingSlash: 'never'`, `build.format: 'file'`). Server config: `docs/deploy/nginx.conf`.
+- URLs without trailing slash (`trailingSlash: 'never'`, `build.format: 'file'`). Server config: `docs/deploy/nginx.conf`, copied into the image.
 
 ## 13. Tests
 
@@ -227,13 +230,14 @@ Playwright (`npm test`, `playwright.config.ts`, `tests/e2e/`), run in the offici
 
 ### CI
 
-`.github/workflows/ci.yml`, on every pull request and every push to `main`: one job, **Tests**, in the Playwright container (`npm ci`, `npm run check`, `npx playwright test`). On failure, the Playwright report and the screenshot diffs are attached to the run (`playwright-report` artifact, 14 days). Versions pinned (actions by commit SHA, `ubuntu-24.04`); the Playwright image tag is read from `@playwright/test` in `package.json` (a first job, **Playwright version**, in CI; `node -p` in the `npm test` script), so the image and the test runner can never drift apart.
+`.github/workflows/ci.yml`, on every pull request and every push to `main`: **Tests**, in the Playwright container (`npm ci`, `npm run check`, `npx playwright test`); on `main` only, **Publish image** follows (§12). Runs on pull requests are cancelled by a newer push, never those on `main`. On failure, the Playwright report and the screenshot diffs are attached to the run (`playwright-report` artifact, 14 days). Versions pinned (actions by commit SHA, `ubuntu-24.04`); the Playwright image tag is read from `@playwright/test` in `package.json` (a first job, **Playwright version**, in CI; `node -p` in the `npm test` script), so the image and the test runner can never drift apart.
 
 ### Dependabot
 
 `.github/dependabot.yml`, every Monday, 7-day cooldown (a release must be a week old before it is proposed):
 
 - npm: one PR for Playwright (`@playwright/test` and `playwright-core`), one for all other minor and patch updates, one per major update;
+- Docker: the nginx image of the `Dockerfile` (check that a proposed version is a stable one, even minor: 1.30, 1.32…);
 - GitHub Actions: one PR for all actions (commit SHA + version comment updated).
 
 A Playwright update brings a new Chromium: if the **Tests** check fails on screenshots only, check the diffs in the `playwright-report` artifact, then on the Dependabot branch: `npm ci && npm run test:update`, check the new images, commit and push.

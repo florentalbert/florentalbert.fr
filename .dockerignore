@@ -1,0 +1,3 @@
+*
+!dist/
+!docs/deploy/nginx.conf

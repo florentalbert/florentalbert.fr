@@ -21,6 +21,20 @@ updates:
       npm-minor-patch:
         update-types: [minor, patch]
 
+  # nginx base image of the Dockerfile
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "⬆️ build"
+      include: scope
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
