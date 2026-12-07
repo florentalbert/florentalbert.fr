@@ -227,7 +227,16 @@ Playwright (`npm test`, `playwright.config.ts`, `tests/e2e/`), run in the offici
 
 ### CI
 
-`.github/workflows/ci.yml`, on every pull request and every push to `main`: one job, **Tests**, in the Playwright container (`npm ci`, `npm run check`, `npx playwright test`). On failure, the Playwright report and the screenshot diffs are attached to the run (`playwright-report` artifact, 14 days). Versions pinned (actions by commit SHA, `ubuntu-24.04`, image tag).
+`.github/workflows/ci.yml`, on every pull request and every push to `main`: one job, **Tests**, in the Playwright container (`npm ci`, `npm run check`, `npx playwright test`). On failure, the Playwright report and the screenshot diffs are attached to the run (`playwright-report` artifact, 14 days). Versions pinned (actions by commit SHA, `ubuntu-24.04`); the Playwright image tag is read from `@playwright/test` in `package.json` (a first job, **Playwright version**, in CI; `node -p` in the `npm test` script), so the image and the test runner can never drift apart.
+
+### Dependabot
+
+`.github/dependabot.yml`, every Monday, 7-day cooldown (a release must be a week old before it is proposed):
+
+- npm: one PR for Playwright (`@playwright/test` and `playwright-core`), one for all other minor and patch updates, one per major update;
+- GitHub Actions: one PR for all actions (commit SHA + version comment updated).
+
+A Playwright update brings a new Chromium: if the **Tests** check fails on screenshots only, check the diffs in the `playwright-report` artifact, then on the Dependabot branch: `npm ci && npm run test:update`, check the new images, commit and push.
 
 ### Branch protection
 
