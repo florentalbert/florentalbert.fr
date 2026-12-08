@@ -24,13 +24,13 @@ const experiences: Experience[] = [
     date: '2025 — 2026',
     company: 'Zeenea',
     via: 'via Shodo',
-    text: 'Connecteurs de métadonnées pour un SaaS de <span lang="en">data catalog</span>, développés avec Claude Code.',
+    text: 'Développement agentique de connecteurs de métadonnées&nbsp;: diagnostic d\'incident en 1 à 2&nbsp;h au lieu d\'une semaine, migrations 4 fois plus rapides, 85&nbsp;% des réponses support préparées par l\'agent envoyées sans retouche.',
   },
   {
     date: '2022 — 2025',
     company: 'Nickel',
     via: 'via Shodo',
-    text: 'Lead dev fullstack sur les applis de conformité bancaire, avec roadmap technique et mentorat.',
+    text: 'Lead dev fullstack sur la conformité bancaire&nbsp;: refonte de domaines métier critiques, événements Kafka, études avec le PO et le PM, roadmap technique et mentorat.',
   },
   {
     date: '2016 — 2022',
@@ -64,7 +64,7 @@ const jsonLd = graph(
 
 <BaseLayout
   title={title}
-  description={'Développeur fullstack et Agentic AI Engineer à Nantes, disponible pour une mission : workflows multi-agents avec Claude Code, modernisation de legacy, leadership technique.'}
+  description={'Développeur fullstack et Agentic AI Engineer à Nantes, disponible pour une mission : développement agentique cadré par les tests, modernisation de legacy, architecture et DDD.'}
   profile
   jsonLd={jsonLd}
 >
@@ -82,8 +82,9 @@ const jsonLd = graph(
         </div>
 
         <p class="max-w-xl font-sans text-base text-pretty md:text-lg">
-          Fullstack depuis 10 ans, ex-lead dev chez Nickel. Je conçois des workflows multi-agents avec Claude Code,
-          cadrés par les specs et le craft&nbsp;: des incidents analysés en 2&nbsp;h au lieu d'une semaine.
+          Développeur depuis 10 ans, ex-lead dev chez Nickel. Je livre avec des agents IA cadrés par le métier et les
+          tests&nbsp;: les tests fixent le contrat, Claude Code implémente, je valide. Chez Zeenea&nbsp;: des incidents
+          analysés en 2&nbsp;h au lieu d'une semaine.
         </p>
 
         <div class="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-4">
@@ -116,20 +117,35 @@ const jsonLd = graph(
     <ul role="list" class="grid gap-10 md:grid-cols-2">
       <li class="md:col-span-2">
         <FeaturedCard title="Développement agentique" badge="Cœur de métier">
-          Intégrer Claude Code et le <span lang="en">spec-driven development</span> dans le cycle de développement&nbsp;:
-          livrer plus vite ce dont le produit a besoin, sans sacrifier la qualité.
+          Construire le cadre de travail des agents (specs, tests qui servent de contrat, conventions, instructions
+          partagées), puis piloter des agents qui implémentent en autonomie. Sans laisser passer de code approximatif.
         </FeaturedCard>
       </li>
 
       <li>
         <Feature title="Modernisation de legacy">
-          Migrations techniques et de données, refactoring et décommissionnement de systèmes existants.
+          Migrations techniques et de données, refactoring et décommissionnement, rétro-ingénierie assistée par l'IA
+          pour écrire la documentation qui manque.
+        </Feature>
+      </li>
+
+      <li>
+        <Feature title="Architecture et DDD">
+          Modéliser le domaine avec le produit, architecture hexagonale, événements avec Kafka, décisions tracées dans
+          des ADR.
+        </Feature>
+      </li>
+
+      <li>
+        <Feature title="Produit et métier">
+          Cadrage avec les PO, la QA et le support, études technico-fonctionnelles&nbsp;: comprendre le besoin avant de
+          construire.
         </Feature>
       </li>
 
       <li>
         <Feature title="Leadership technique">
-          Roadmap, décisions d'architecture et mentorat, avec une culture craft (<span lang="en">Elegant Objects</span>, DDD, tests).
+          Roadmap technique, mentorat de juniors et animation d'équipe, avec une culture craft (<span lang="en">Elegant Objects</span>, DDD, tests).
         </Feature>
       </li>
     </ul>

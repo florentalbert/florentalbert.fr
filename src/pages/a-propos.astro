@@ -6,6 +6,9 @@ import StatusBadge from '@components/ui/StatusBadge.astro';
 import Badge from '@components/ui/Badge.astro';
 import Row from '@components/blocks/Row.astro';
 import Prose from '@components/blocks/Prose.astro';
+import UnderlineLink from '@components/ui/UnderlineLink.astro';
+import ExternalMark from '@components/ui/ExternalMark.astro';
+import { REPO_URL } from '@consts';
 import { graph, person, PERSON_ID, website, WEBSITE_ID } from '@seo';
 
 interface Info {
@@ -27,12 +30,20 @@ const infos: Info[] = [
 
 const principles: Principle[] = [
   {
-    title: 'Construire le harnais',
-    text: 'Avant de confier du code à un agent, je construis son cadre&nbsp;: specs, tests à tous les niveaux, du unitaire à l\'acceptation, conventions et outillage. C\'est le <span lang="en">harness engineering</span>.',
+    title: "Comprendre le métier d'abord",
+    text: "Cadrer avec le produit, la QA et le support avant de construire. Formé au DDD et à l'<span lang=\"en\">event storming</span>.",
   },
   {
-    title: "L'IA accélère, l'humain décide",
-    text: 'Claude Code accélère, il ne décide pas. La revue croise agents et humains, la décision reste humaine.',
+    title: 'Les tests comme contrat',
+    text: "Tests d'acceptation, <span lang=\"en\">end-to-end</span> ou <span lang=\"en\">golden master</span> écrits et relus avant l'implémentation&nbsp;: la revue porte sur les tests.",
+  },
+  {
+    title: 'Construire le harnais',
+    text: "Specs, conventions, instructions partagées, linters, ADR. Quand l'agent se trompe, l'erreur devient une règle du cadre.",
+  },
+  {
+    title: 'Vérifier plutôt que croire',
+    text: 'Preuve au <span lang="en">runtime</span>, orchestrateur de validation, revue croisée entre agents et humains&nbsp;: la décision reste humaine.',
   },
   {
     title: 'Du code qui se lit',
@@ -41,10 +52,6 @@ const principles: Principle[] = [
   {
     title: 'Transmettre',
     text: 'Mentorat de juniors, <span lang="en">pair</span> et <span lang="en">ensemble programming</span>, micro-formations et ateliers en conférence.',
-  },
-  {
-    title: 'Expliciter les implicites',
-    text: "Analyser le legacy et écrire la documentation qui manque, avec l'IA pour aller plus vite.",
   },
 ];
 
@@ -167,6 +174,18 @@ const jsonLd = graph(
           </dl>
         </RetroWindow>
       </div>
+    </div>
+  </Section>
+
+  <Section divider>
+    <h2 class="mb-6 text-3xl leading-tight font-bold text-balance md:text-5xl">Ce site, construit avec Claude Code</h2>
+    <p class="max-w-3xl font-sans text-base text-pretty md:text-lg">
+      Ce portfolio sert aussi d'exemple&nbsp;: un <code>CLAUDE.md</code> et une spec de design cadrent l'agent, des
+      tests Playwright vérifient chaque page (régression visuelle, accessibilité, liens internes) et la CI ne publie
+      que ce qui est testé. Le code et son harnais sont publics.
+    </p>
+    <div class="mt-6">
+      <UnderlineLink href={REPO_URL} newTab><span>Le dépôt sur GitHub</span> <ExternalMark /></UnderlineLink>
     </div>
   </Section>
 
