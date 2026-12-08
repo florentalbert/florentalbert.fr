@@ -16,7 +16,8 @@
     "build:test": "astro build && VEILLE_DIR=tests/fixtures/veille astro build --outDir dist-fixtures",
     "test": "${CONTAINER:-docker} run --rm --ipc=host --user \"$(id -u):$(id -g)\" -e HOME=/tmp -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v$(node -p \"require('./package.json').devDependencies['@playwright/test']\")-noble npx playwright test",
     "test:update": "npm test -- --update-snapshots",
-    "test:local": "playwright test"
+    "test:local": "playwright test",
+    "test:image": "tests/image/run.sh"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
