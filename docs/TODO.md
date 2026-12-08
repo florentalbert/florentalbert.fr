@@ -15,17 +15,20 @@ Status as of 2026-12-08: content reviewed, Playwright tests and CI green on ever
 - [x] Baselines generated in the Playwright container (Docker, 2026-12-07); `npm test` runs in the container.
 - [x] CI workflow `.github/workflows/ci.yml` (DESIGN.md §13): `astro check` and Playwright tests in the container on every PR and on `main`, report attached on failure.
 - [x] GitHub ruleset on `main` (DESIGN.md §13, "Branch protection"): pull request required, **Tests** check required, no force push (2026-12-07).
-- [ ] GitHub ruleset: add **Image** to the required checks (it has run since 2026-12-08).
+- [x] GitHub ruleset: **Image** added to the required checks (2026-12-08).
 - [x] Dependabot (`.github/dependabot.yml`, DESIGN.md §13): npm, Docker and GitHub Actions, weekly; the Playwright image follows `@playwright/test`.
 - [ ] Dependabot PR #3, TypeScript 6 → 7 (major): **Tests** fails, to investigate (`astro check` or the build).
-- [ ] Dependabot PR #7, `actions/download-artifact` 7.0.0 → 8.0.2: checks green, to merge.
+- [x] Dependabot PR #7, `actions/download-artifact` 7.0.0 → 8.0.2: merged (2026-12-08).
 - [ ] Later, maybe: weekly Trivy scan of the published image (report in GitHub's Security tab, non-blocking); then split the **Image** job into build + parallel test jobs.
 
 ## 3. Deployment (OVH VPS-1)
 
 - [x] GitHub repository `florentalbert/florentalbert.fr` (public), pushed on 2026-12-07.
 - [x] Image pipeline (DESIGN.md §12, DEPLOY.md): tested `dist/` → Docker image (pinned nginx) → GHCR, tags `main` and commit SHA, on every push to `main`; jobs **Tests**, **Image**, **Publish**. First publication green on 2026-12-08.
-- [ ] VPS-1: run the `main` image with the reference command (`docs/DEPLOY.md` §4), reverse proxy to port 8080 with HTTPS certificate, HSTS and 301 redirects from `http://` and `www.` to `https://florentalbert.fr` (§5). GHCR package already public (anonymous pull checked on 2026-12-08).
+- [ ] VPS-1: run the `main` image with the reference command (`docs/DEPLOY.md` §4), reverse proxy to port 8080 with HTTPS certificate, HSTS and 301 redirects from `http://` and `www.` to `https://florentalbert.fr` (§5). GHCR package already public (anonymous pull checked on 2026-12-08). Limit the retention of the reverse proxy's access logs too (`docs/DEPLOY.md` §5).
+- [x] Container log rotation (`--log-opt max-size=10m --log-opt max-file=3`, `docs/DEPLOY.md` §3): the legal notice promises a limited retention of server logs (2026-12-08).
+- [x] Contact e-mail `contact@florentalbert.fr` tested (2026-12-08).
+- [ ] Uptime monitoring, from **outside** the VPS (a check hosted on the VPS cannot report the VPS being down): `https://florentalbert.fr` every few minutes, certificate expiry, alert by e-mail. Options: a hosted service with a free tier (UptimeRobot, Better Stack…), or a self-hosted Uptime Kuma on another machine.
 - [ ] Later, maybe: automate the deployment.
 - [x] Security review of the image and CI (2026-12-07): open redirect fixed, security headers, `-slim` image pinned by digest, `persist-credentials: false`, image digest in the run summary; HTTP checks in CI (`tests/image/smoke.sh`).
 - [x] nginx without root (security review, point 4): user 101, port 8080, read-only filesystem; documented in `docs/DEPLOY.md` (2026-12-08).

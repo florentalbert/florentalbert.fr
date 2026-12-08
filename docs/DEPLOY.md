@@ -47,8 +47,11 @@ The container is built to run with the least privileges possible. Each measure i
 | No privilege escalation | `--security-opt no-new-privileges` | setuid binaries cannot give root back |
 | Resource limits | `--memory 128m --pids-limit 100` | a flood or a bug cannot exhaust the server; nginx uses a few MB |
 | Local port only | `-p 127.0.0.1:8080:8080` | the container is reachable through the reverse proxy only, never directly from the internet |
+| Bounded logs | `--log-driver json-file --log-opt max-size=10m --log-opt max-file=3` | access logs hold IP addresses (personal data): at most about 30 MB are kept, the oldest lines are deleted (see below) |
 
 Logs go to the container's standard output and error (`docker logs`), as in the official image.
+
+**Log retention.** The legal notice (`/mentions-legales`) states that server logs are "conservés pour une durée limitée". By default, Docker keeps a container's logs without any limit: the rotation options above are therefore required, not optional. They bound the logs by size (3 files of 10 MB, the oldest deleted first), which at this site's traffic means a few months at most. For a strict time limit (e.g. 6 months), send the logs to the host's journal instead (`--log-driver journald`) and set `MaxRetentionSec=6month` in `/etc/systemd/journald.conf`. The reverse proxy keeps its own access logs: they need the same limit (§5).
 
 The startup message `10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)` is expected: the official entrypoint tries to add an IPv6 `listen`, which is not needed behind the reverse proxy.
 
@@ -61,6 +64,7 @@ docker run -d --name florentalbert.fr --restart unless-stopped \
   --read-only --tmpfs /tmp:size=16m \
   --cap-drop ALL --security-opt no-new-privileges \
   --memory 128m --pids-limit 100 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
   -p 127.0.0.1:8080:8080 \
   ghcr.io/florentalbert/florentalbert.fr:main
 ```
@@ -79,6 +83,11 @@ services:
     security_opt: [no-new-privileges:true]
     mem_limit: 128m
     pids_limit: 100
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
     ports:
       - 127.0.0.1:8080:8080
 ```
@@ -93,7 +102,8 @@ The reverse proxy terminates HTTPS and forwards to the container. It must:
 - redirect `http://` and `https://www.florentalbert.fr` to `https://florentalbert.fr` with a 301;
 - add **HSTS**, since it is the one serving HTTPS: `Strict-Transport-Security: max-age=31536000` (add `includeSubDomains` only if every subdomain is served over HTTPS);
 - pass the request path **unchanged** (no decoding or normalization): nginx's redirect rules and the open redirect guard rely on the raw path;
-- not add the security headers below a second time: nginx already sends them on every response.
+- not add the security headers below a second time: nginx already sends them on every response;
+- limit the retention of its own access logs (IP addresses), like the container's (§3, "Log retention").
 
 ## 6. HTTP behaviour
 
@@ -166,3 +176,4 @@ To read the digest of a tag without the run summary: `docker buildx imagetools i
 | Every page returns 404 | `dist/` was empty when the image was built (run `npm run build` first) |
 | Health status `unhealthy` | nginx is not answering on 8080 inside the container: see `docker logs` |
 | Styles or a new script blocked, "Content Security Policy" in the console | the CSP does not allow it: see §6 |
+| `docker logs` grows without limit, disk filling up | the container was started without the `--log-opt` rotation options (§4) |
