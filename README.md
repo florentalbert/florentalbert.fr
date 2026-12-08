@@ -18,6 +18,7 @@ npm run build    # static site in dist/
 npm run og       # share image and icons (needs Chrome)
 npm test         # Playwright in its Docker container: visual regression, veille content, accessibility
 npm run test:update   # new screenshot baselines (intended visual change only)
+npm run test:image    # Docker image: build, run, HTTP checks (redirects, headers)
 ```
 
 ## Docs

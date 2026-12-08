@@ -23,6 +23,9 @@ Status as of 2026-12-07: content reviewed, Playwright tests and CI green on ever
 - [x] Image pipeline (DESIGN.md §12): tested `dist/` → Docker image (pinned nginx) on GHCR, tags `main` and commit SHA, on every push to `main`. Image checked locally (2026-12-07).
 - [ ] VPS-1: run the `main` image (port 80, domain, HTTPS, `www.` redirect); make the GHCR package public after the first publication.
 - [ ] Later, maybe: automate the deployment.
+- [x] Security review of the image and CI (2026-12-07): open redirect fixed, security headers, `-slim` image pinned by digest, `persist-credentials: false`, image digest in the run summary; HTTP checks in CI (`tests/image/smoke.sh`).
+- [ ] GitHub ruleset: add **Image** to the required checks (after its first run).
+- [ ] nginx without root (security review, point 4): decision pending.
 - [ ] 301 redirects from `http://` and `www.` to `https://florentalbert.fr`, and HTTPS certificate.
 - [ ] Once online:
   - [ ] HTTP codes of `/veille` (200), `/veille/` and `/veille.html` (301), `/nope` (404);
