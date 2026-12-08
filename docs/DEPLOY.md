@@ -5,13 +5,13 @@ How the site goes from a merged pull request to the server, what the Docker imag
 ## 1. Overview
 
 ```
-pull request ──► CI: Tests ──► CI: Image (build + HTTP checks)          nothing published
-merge to main ─► CI: Tests ──► CI: Image (build + HTTP checks) ──► GHCR ──► server (by hand)
+pull request ──► Tests ──► Image (build + HTTP checks)                                nothing published
+merge to main ─► Tests ──► Image (build + HTTP checks) ──► Publish ──► GHCR ──► server (by hand)
 ```
 
 - **Nothing is built on the server.** The site is built once, in the CI **Tests** job, and the Playwright tests run against that exact build (`dist/`).
-- The **Image** job puts that tested `dist/` into an nginx image and checks it over HTTP (`tests/image/smoke.sh`), on every pull request and on `main`.
-- On `main` only, the image is pushed to GitHub Container Registry (GHCR):
+- The **Image** job puts that tested `dist/` into an nginx image and checks it over HTTP (`tests/image/smoke.sh`), on every pull request and on `main`. **Tests** and **Image** are the two test jobs, required to merge.
+- On `main` only, the **Publish** job receives the tested image itself (saved by **Image**, never rebuilt) and pushes it to GitHub Container Registry (GHCR). It is the only job with write access to GHCR (`packages: write`), and it runs no repository code:
   - `ghcr.io/florentalbert/florentalbert.fr:main`: the latest tested version;
   - `ghcr.io/florentalbert/florentalbert.fr:<commit SHA>`: one tag per commit, for rollbacks.
 - The run summary on GitHub gives the commit and the image **digest** (`…@sha256:…`). Tags can be moved by anyone with write access to the package; a digest cannot: deploy by digest when you want the guarantee of running exactly what was tested.
@@ -29,7 +29,7 @@ merge to main ─► CI: Tests ──► CI: Image (build + HTTP checks) ──�
 | Port | `8080` (`EXPOSE 8080`) |
 | Healthcheck | `wget -q --spider http://127.0.0.1:8080/` every 30 s |
 | Label | `org.opencontainers.image.source` links the package to the repository on GitHub |
-| Size | under 30 MB compressed; the site layer is about 1.2 MB, so an update only downloads that layer |
+| Size | about 9 MB compressed; the site layer is about 1.2 MB, so an update only downloads that layer |
 
 The `Dockerfile` expects `dist/` to exist: run `npm run build` first (or `npm run test:image`, which does everything).
 
@@ -154,7 +154,7 @@ To read the digest of a tag without the run summary: `docker buildx imagetools i
   - the security headers, on a page and on the 404;
   - gzip on the RSS feed;
   - with a container name: that no process in the container runs as root.
-- CI: the **Image** job runs the same checks on every pull request (it should be a required check of the `main` ruleset, next to **Tests**).
+- CI: the **Image** job runs the same checks on every pull request; it is a required check of the `main` ruleset, next to **Tests**. **Publish** is not a check: it only runs after the merge.
 
 ## 10. Troubleshooting
 

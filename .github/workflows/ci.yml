@@ -70,12 +70,8 @@ jobs:
     needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      packages: write
     env:
       IMAGE: ghcr.io/${{ github.repository }}
-      PUBLISH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -90,7 +86,7 @@ jobs:
         with:
           name: site
           path: dist/
-      - run: docker build -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:main" .
+      - run: docker build -t "$IMAGE:$GITHUB_SHA" .
       - name: HTTP checks
         run: |
           docker run -d --rm --name site --read-only --tmpfs /tmp:size=16m --cap-drop ALL \
@@ -98,9 +94,35 @@ jobs:
             -p 127.0.0.1:8080:8080 "$IMAGE:$GITHUB_SHA"
           sleep 1
           tests/image/smoke.sh http://localhost:8080 site
+      # The tested image itself goes to the publish job: it is never rebuilt
+      - name: Save the tested image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save "$IMAGE:$GITHUB_SHA" | gzip > image.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: image
+          path: image.tar.gz
+          retention-days: 1
+
+  # The only job allowed to write to GHCR, on main only, with no repository code
+  publish:
+    name: Publish
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: image
+      - run: gunzip -c image.tar.gz | docker load && docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:main"
       # :main is the version to deploy; :<sha> for rollbacks; the digest is what to trust
-      - name: Publish to GHCR
-        if: env.PUBLISH == 'true'
+      - name: Push to GHCR
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -115,5 +137,5 @@ jobs:
             echo
             echo "Digest, to deploy exactly this build: \`$IMAGE@$digest\`"
             echo
-            echo "Deploy it by hand (see docs/DESIGN.md §12)."
+            echo "Deploy it by hand (see docs/DEPLOY.md §7)."
           } >> "$GITHUB_STEP_SUMMARY"
