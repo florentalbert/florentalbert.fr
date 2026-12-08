@@ -142,7 +142,7 @@ Shared layout (`src/layouts/BaseLayout.astro`):
 | **Badge** | Badges #1 "Base" | `bg-paper`, **no shadow**. For "Cœur de métier" and talk names. No decorative numbers. |
 | **Status badge** | Badges #2 "Base with status" | `size-2 bg-available` dot + "Disponible pour une mission via Shodo" ("Disponible via Shodo" in "En bref" and the share image), **no shadow**. |
 | **Button** | Buttons #2 "Pressed" | Primary: `bg-fill`. Secondary: `bg-paper`. Footer variant: `bg-ink text-paper border-paper shadow-paper`. Original hover kept (`hover:translate-1 hover:shadow-none`). |
-| **Underlined link** | Buttons #4 "Underlined" | Colors adapted. Secondary actions: "Voir mon CV", "Le détail dans mon CV", "Ma veille technique". No "→" arrow. |
+| **Underlined link** | Buttons #4 "Underlined" | Colors adapted. Secondary actions: "Voir mon CV", "Le détail dans mon CV", "Ma veille technique", "Le dépôt sur GitHub" (external: `ExternalMark`). No "→" arrow. |
 | **Card** | Cards #1 "Base" | Reserved for clickable content (veille notes): the whole card is a link, shadow, `hover:bg-fill`. A non-clickable card has neither shadow nor `hover:*`. |
 | **Featured card** | Cards #2 "Base stacked" | `bg-fill`, full width, **a single shadow level** (`shadow-[4px_4px_0_0]`). Remove `hover:translate-3 hover:shadow-none` (non-clickable card). Only for the AI expertise. |
 | **Retro window** | Cards #4 "Retro window" | `bg-fill` title bar: file name + two squares. **Two uses only**: the photo (`florent-albert.png`, `raised` prop: the only shadowed window) and `setup.txt` (no shadow). |
@@ -168,7 +168,7 @@ focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink
 Photo: `public/florent-albert.png`, a 456 × 548 px crop at 1:1 scale (displayed as is: `<figure>` at `w-117` = 456 px of image + 4 px of border + 8 px of shadow margin, sharp `pixelated` rendering) of the original `docs/photo/florent-albert-source.png` (527 × 854, 3-color indexed PNG: transparent, paper, ink). After any photo change: `npm run og`.
 
 1. **Hero**: on desktop, fills the first screen below the header, content **aligned to the bottom** (`<Section hero fullscreen>`: `lg:min-h-[min(calc(100svh-4rem),48rem)] lg:justify-end`, from `lg` like the photo: one screen, capped at 48rem so it does not stretch on a large monitor, `svh` to avoid jumps caused by the mobile address bar); natural height below `lg`. h1 "Florent Albert", role "Développeur fullstack" / "Agentic AI Engineer" on two lines (`lang="en"` on the second) followed by the status badge, lead paragraph, a single primary action ("Me contacter" button → `#contact`) and the CV as an underlined link. GitHub and LinkedIn are in the footer. Photo in the shadowed retro window on the right, aligned to the top, text aligned to the bottom (`items-end`); `<figure>` with the credit in a `<figcaption>` below the window (`text-xs`): "Photo ©ObjectifPro/RemyChautard". **Photo shown from `lg`** (`hidden lg:block w-117`), hidden below.
-2. **Expertises**: featured card (AI, "Cœur de métier" badge), then 2 blocks (`Feature`: Modernisation de legacy, Leadership technique) in 2 equal columns on desktop (`md:grid-cols-2`).
+2. **Expertises**: featured card (AI, "Cœur de métier" badge), then 4 blocks (`Feature`: Modernisation de legacy, Architecture et DDD, Produit et métier, Leadership technique) in a 2 × 2 grid on desktop (`md:grid-cols-2`).
 3. **Expériences**: timeline as a list (`Row`: date on the left; company, "via …", one sentence on the right), then underlined links "Le détail dans mon CV" and "Ma veille technique".
 4. Footer.
 
@@ -183,6 +183,8 @@ Paginated list (`src/pages/veille/[...page].astro`, Astro's `paginate()`): `NOTE
 ### À propos (`/a-propos`)
 
 Intro (h1, two paragraphs in `Prose`) + "En bref" block under a dotted line (`dl`); "Comment je travaille" (`Row` list: title / text, no numbers); "En conférence" (text + badges) + `setup.txt` window ("Mon setup" heading and separator visible below `lg`, when the two blocks are stacked); "Hors du code" (h2 + paragraph).
+
+"Ce site, construit avec Claude Code" (h2, paragraph, underlined link to the public repository, opened in a new tab) sits before "Hors du code": the site's own harness (CLAUDE.md, design spec, Playwright tests, CI) as a proof of the method.
 
 ### Mentions légales (`/mentions-legales`)
 
