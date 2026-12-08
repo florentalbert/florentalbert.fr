@@ -28,3 +28,6 @@ pnpm-debug.log*
 dist-fixtures/
 test-results/
 playwright-report/
+
+# Claude Code worktrees
+.claude/worktrees/
