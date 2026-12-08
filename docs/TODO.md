@@ -1,6 +1,6 @@
 # Remaining work — florentalbert.fr
 
-Status as of 2026-12-07: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected. Hosting chosen: an OVH VPS-1; CI publishes the Docker image, deployment by hand; server not set up yet. Last Lighthouse audit: 2026-11-25 (100/100/100/100), before the content review.
+Status as of 2026-12-08: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected, security review done, Docker image published on GHCR (first publication on 2026-12-08, package public). Hosting chosen: an OVH VPS-1, deployment by hand; server not set up yet. Last Lighthouse audit: 2026-11-25 (100/100/100/100), before the content review.
 
 ## 1. Content
 
@@ -15,20 +15,22 @@ Status as of 2026-12-07: content reviewed, Playwright tests and CI green on ever
 - [x] Baselines generated in the Playwright container (Docker, 2026-12-07); `npm test` runs in the container.
 - [x] CI workflow `.github/workflows/ci.yml` (DESIGN.md §13): `astro check` and Playwright tests in the container on every PR and on `main`, report attached on failure.
 - [x] GitHub ruleset on `main` (DESIGN.md §13, "Branch protection"): pull request required, **Tests** check required, no force push (2026-12-07).
-- [x] Dependabot (`.github/dependabot.yml`, DESIGN.md §13): npm and GitHub Actions, weekly; the Playwright image follows `@playwright/test`.
+- [ ] GitHub ruleset: add **Image** to the required checks (it has run since 2026-12-08).
+- [x] Dependabot (`.github/dependabot.yml`, DESIGN.md §13): npm, Docker and GitHub Actions, weekly; the Playwright image follows `@playwright/test`.
+- [ ] Dependabot PR #3, TypeScript 6 → 7 (major): **Tests** fails, to investigate (`astro check` or the build).
+- [ ] Dependabot PR #7, `actions/download-artifact` 7.0.0 → 8.0.2: checks green, to merge.
+- [ ] Later, maybe: weekly Trivy scan of the published image (report in GitHub's Security tab, non-blocking); then split the **Image** job into build + parallel test jobs.
 
 ## 3. Deployment (OVH VPS-1)
 
 - [x] GitHub repository `florentalbert/florentalbert.fr` (public), pushed on 2026-12-07.
-- [x] Image pipeline (DESIGN.md §12): tested `dist/` → Docker image (pinned nginx) on GHCR, tags `main` and commit SHA, on every push to `main`. Image checked locally (2026-12-07).
-- [ ] VPS-1: run the `main` image with the reference command (`docs/DEPLOY.md` §4), reverse proxy to port 8080 with HTTPS, HSTS and the `www.` redirect (§5); make the GHCR package public after the first publication.
+- [x] Image pipeline (DESIGN.md §12, DEPLOY.md): tested `dist/` → Docker image (pinned nginx) → GHCR, tags `main` and commit SHA, on every push to `main`; jobs **Tests**, **Image**, **Publish**. First publication green on 2026-12-08.
+- [ ] VPS-1: run the `main` image with the reference command (`docs/DEPLOY.md` §4), reverse proxy to port 8080 with HTTPS certificate, HSTS and 301 redirects from `http://` and `www.` to `https://florentalbert.fr` (§5). GHCR package already public (anonymous pull checked on 2026-12-08).
 - [ ] Later, maybe: automate the deployment.
 - [x] Security review of the image and CI (2026-12-07): open redirect fixed, security headers, `-slim` image pinned by digest, `persist-credentials: false`, image digest in the run summary; HTTP checks in CI (`tests/image/smoke.sh`).
-- [ ] GitHub ruleset: add **Image** to the required checks (after its first run).
 - [x] nginx without root (security review, point 4): user 101, port 8080, read-only filesystem; documented in `docs/DEPLOY.md` (2026-12-08).
-- [ ] 301 redirects from `http://` and `www.` to `https://florentalbert.fr`, and HTTPS certificate.
 - [ ] Once online:
-  - [ ] HTTP codes of `/veille` (200), `/veille/` and `/veille.html` (301), `/nope` (404);
+  - [ ] through the reverse proxy: `tests/image/smoke.sh https://florentalbert.fr` (codes, redirects, headers), plus HSTS and the `http://` / `www.` redirects;
   - [ ] share preview with LinkedIn Post Inspector;
   - [ ] structured data with Google's Rich Results Test;
   - [ ] Search Console: register the site and submit `sitemap-index.xml`;
