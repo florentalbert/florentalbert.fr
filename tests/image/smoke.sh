@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HTTP checks of the nginx image (docs/deploy/nginx.conf). Usage: smoke.sh http://localhost:8080
+# HTTP checks of the nginx image (docs/deploy/nginx.conf). Usage: smoke.sh http://localhost:8080 [container]
 set -u
 BASE=${1:?base URL}
 failures=0
@@ -47,6 +47,12 @@ done
 
 if curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip' "$BASE/rss.xml" | tr -d '\r' | grep -qix 'Content-Encoding: gzip'; then echo "ok   /rss.xml gzipped"
 else echo "FAIL /rss.xml not gzipped"; failures=$((failures + 1)); fi
+
+# Optional: container name, to check the process user (never root)
+if [ -n "${2:-}" ]; then
+  users=$("${CONTAINER:-docker}" exec "$2" ps -o user=)
+  if echo "$users" | grep -qx 'root'; then echo "FAIL a process runs as root"; failures=$((failures + 1)); else echo "ok   no process runs as root"; fi
+fi
 
 echo "$failures failure(s)"
 [ "$failures" -eq 0 ]

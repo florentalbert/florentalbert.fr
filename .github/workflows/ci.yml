@@ -93,9 +93,11 @@ jobs:
       - run: docker build -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:main" .
       - name: HTTP checks
         run: |
-          docker run -d --rm --name site -p 8080:80 "$IMAGE:$GITHUB_SHA"
+          docker run -d --rm --name site --read-only --tmpfs /tmp:size=16m --cap-drop ALL \
+            --security-opt no-new-privileges --memory 128m --pids-limit 100 \
+            -p 127.0.0.1:8080:8080 "$IMAGE:$GITHUB_SHA"
           sleep 1
-          tests/image/smoke.sh http://localhost:8080
+          tests/image/smoke.sh http://localhost:8080 site
       # :main is the version to deploy; :<sha> for rollbacks; the digest is what to trust
       - name: Publish to GHCR
         if: env.PUBLISH == 'true'

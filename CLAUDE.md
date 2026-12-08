@@ -3,6 +3,7 @@
 Personal portfolio site built with Astro + Tailwind CSS v4 (static, served by nginx on a VPS; CI: Playwright tests on every pull request, Docker image published on every push to `main`, deployed by hand).
 
 Design system and specs: @docs/DESIGN.md
+Deployment and Docker image: `docs/DEPLOY.md` (keep it in step with `Dockerfile`, `docs/deploy/nginx.conf` and `tests/image/`).
 
 ## Visual references
 
