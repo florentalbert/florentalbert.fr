@@ -91,6 +91,7 @@ jobs:
         run: |
           docker run -d --rm --name site --read-only --tmpfs /tmp:size=16m --cap-drop ALL \
             --security-opt no-new-privileges --memory 128m --pids-limit 100 \
+            --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
             -p 127.0.0.1:8080:8080 "$IMAGE:$GITHUB_SHA"
           sleep 1
           tests/image/smoke.sh http://localhost:8080 site
