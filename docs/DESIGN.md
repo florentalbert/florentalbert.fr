@@ -234,12 +234,16 @@ Playwright (`npm test`, `playwright.config.ts`, `tests/e2e/`), run in the offici
 
 `.github/workflows/ci.yml`, on every pull request and every push to `main`: **Tests**, in the Playwright container (`npm ci`, `npm run check`, `npx playwright test`); then **Image** builds the nginx image from the tested build and runs `tests/image/smoke.sh` against it (redirects, 404, no redirect to another host, security headers, gzip); on `main` only, **Publish** pushes the tested image to GHCR (§12). **Tests** and **Image** are the test jobs (required checks); **Publish** runs after the merge. Runs on pull requests are cancelled by a newer push, never those on `main`. On failure, the Playwright report and the screenshot diffs are attached to the run (`playwright-report` artifact, 14 days). Versions pinned (actions by commit SHA, `ubuntu-24.04`); the Playwright image tag is read from `@playwright/test` in `package.json` (a first job, **Playwright version**, in CI; `node -p` in the `npm test` script), so the image and the test runner can never drift apart.
 
+### Image scan
+
+`.github/workflows/image-scan.yml`, every Monday and on demand (Actions › Image scan › Run workflow): Trivy scans the published image (GHCR, tag `main`) and reports `HIGH` and `CRITICAL` vulnerabilities that have a fix in Security › Code scanning. Separate from the CI on purpose: a new CVE never blocks a pull request. Trivy runs from its official image, pinned by digest in `.github/trivy/Dockerfile`, not from `trivy-action` (its tags were hijacked in March 2026), in a job without write access; only the **Report** job can write to code scanning.
+
 ### Dependabot
 
 `.github/dependabot.yml`, every Monday, 7-day cooldown (a release must be a week old before it is proposed):
 
 - npm: one PR for Playwright (`@playwright/test` and `playwright-core`), one for all other minor and patch updates, one per major update;
-- Docker: the nginx image of the `Dockerfile`, patches and digest rebuilds only (minor versions ignored: odd minors are nginx mainline; move to the next stable branch, e.g. 1.32, by hand);
+- Docker: the nginx image of the `Dockerfile`, patches and digest rebuilds only (minor versions ignored: odd minors are nginx mainline; move to the next stable branch, e.g. 1.32, by hand), and the Trivy image of the weekly scan;
 - GitHub Actions: one PR for all actions (commit SHA + version comment updated).
 
 A Playwright update brings a new Chromium: if the **Tests** check fails on screenshots only, check the diffs in the `playwright-report` artifact, then on the Dependabot branch: `npm ci && npm run test:update`, check the new images, commit and push.

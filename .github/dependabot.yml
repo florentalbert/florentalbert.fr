@@ -21,9 +21,10 @@ updates:
       npm-minor-patch:
         update-types: [minor, patch]
 
-  # nginx base image of the Dockerfile (tag + digest: also proposes security rebuilds)
+  # nginx base image of the Dockerfile (tag + digest: also proposes security rebuilds),
+  # and the Trivy image of the weekly scan
   - package-ecosystem: docker
-    directory: /
+    directories: [/, /.github/trivy]
     schedule:
       interval: weekly
       day: monday
