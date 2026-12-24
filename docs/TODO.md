@@ -26,7 +26,7 @@ Status as of 2026-12-24: content reviewed, Playwright tests and CI green on ever
 
 - [x] GitHub repository `florentalbert/florentalbert.fr` (public), pushed on 2026-12-07.
 - [x] Image pipeline (DESIGN.md §12, DEPLOY.md): tested `dist/` → Docker image (pinned nginx) → GHCR, tags `main` and commit SHA, on every push to `main`; jobs **Tests**, **Image**, **Publish**. First publication green on 2026-12-08.
-- [ ] VPS-1: run the `main` image with the reference command (`docs/DEPLOY.md` §4), reverse proxy to port 8080 with HTTPS certificate, HSTS and permanent redirects (301 or 308) from `http://` and `www.` to `https://florentalbert.fr` (§5). GHCR package already public (anonymous pull checked on 2026-12-08). Limit the retention of the reverse proxy's access logs too (`docs/DEPLOY.md` §5).
+- [x] (checked on the server on 2026-12-24: hardening flags and log rotation in place, on the site and on the proxy) VPS-1: run the `main` image with the reference command (`docs/DEPLOY.md` §4), reverse proxy to port 8080 with HTTPS certificate, HSTS and permanent redirects (301 or 308) from `http://` and `www.` to `https://florentalbert.fr` (§5). GHCR package already public (anonymous pull checked on 2026-12-08). Limit the retention of the reverse proxy's access logs too (`docs/DEPLOY.md` §5).
 - [x] Container log rotation (`--log-opt max-size=10m --log-opt max-file=3`, `docs/DEPLOY.md` §3): the legal notice promises a limited retention of server logs (2026-12-08).
 - [x] Contact e-mail `contact@florentalbert.fr` tested (2026-12-08).
 - [ ] Uptime monitoring, from **outside** the VPS (a check hosted on the VPS cannot report the VPS being down): `https://florentalbert.fr` every few minutes, certificate expiry, alert by e-mail. Options: a hosted service with a free tier (UptimeRobot, Better Stack…), or a self-hosted Uptime Kuma on another machine.
@@ -34,7 +34,7 @@ Status as of 2026-12-24: content reviewed, Playwright tests and CI green on ever
 - [x] Security review of the image and CI (2026-12-07): open redirect fixed, security headers, `-slim` image pinned by digest, `persist-credentials: false`, image digest in the run summary; HTTP checks in CI (`tests/image/smoke.sh`).
 - [x] nginx without root (security review, point 4): user 101, port 8080, read-only filesystem; documented in `docs/DEPLOY.md` (2026-12-08).
 - [ ] Once online:
-  - [ ] through the reverse proxy: `tests/image/smoke.sh https://florentalbert.fr` (codes, redirects, headers), plus HSTS and the `http://` / `www.` redirects;
+  - [x] through the reverse proxy: `tests/image/smoke.sh https://florentalbert.fr` (codes, redirects, headers), plus HSTS and the `http://` / `www.` redirects (2026-12-24; one harmless failure on `//`, explained in `docs/DEPLOY.md` §5);
   - [x] share preview with LinkedIn Post Inspector (2026-12-24): image, title, description and canonical URL correct;
   - [x] structured data with Google's Rich Results Test (2026-12-24): valid `ProfilePage` on `/`; nothing detected on `/a-propos` and `/veille`, as expected (`AboutPage` and `Blog` have no rich result);
   - [ ] Search Console: register the site and submit `sitemap-index.xml`;
