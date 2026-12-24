@@ -18,6 +18,7 @@ interface Props {
 const { title, href, external, date, datetime, titleTag: Title = 'h3' } = Astro.props;
 const Tag = href ? 'a' : 'article';
 const DateTag = datetime ? 'time' : 'span';
+const text = (await Astro.slots.render('default'))?.trim();
 ---
 
 <Tag
@@ -41,7 +42,5 @@ const DateTag = datetime ? 'time' : 'span';
     <Fragment set:html={title} />{external && <> <ExternalMark /></>}
   </Title>
 
-  <p class="mt-2 font-sans text-sm text-pretty md:text-base">
-    <slot />
-  </p>
+  {text && <p class="mt-2 font-sans text-sm text-pretty md:text-base" set:html={text} />}
 </Tag>

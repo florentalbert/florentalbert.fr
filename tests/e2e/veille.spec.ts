@@ -52,6 +52,7 @@ for (const { name, baseURL, dir } of SITES) {
       for (let n = 1; n <= lastPage; n++) {
         await page.goto(pagePath(n));
         for (const item of await page.locator('main li[id]').all()) {
+          await expect(item.locator('p:empty, p:text-matches("^\\s*$")'), 'no blank summary').toHaveCount(0);
           const link = item.locator('a').first();
           cards.push({
             id: await item.getAttribute('id'),
