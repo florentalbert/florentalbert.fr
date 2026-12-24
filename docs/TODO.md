@@ -1,6 +1,6 @@
 # Remaining work — florentalbert.fr
 
-Status as of 2026-12-08: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected, security review done, Docker image published on GHCR (first publication on 2026-12-08, package public). Hosting chosen: an OVH VPS-1, deployment by hand; server not set up yet. Last Lighthouse audit: 2026-11-25 (100/100/100/100), before the content review.
+Status as of 2026-12-24: content reviewed, Playwright tests and CI green on every pull request (axe included), `main` protected, security review done, Docker image published on GHCR (first publication on 2026-12-08, package public). Hosting chosen: an OVH VPS-1, deployment by hand; site online at https://florentalbert.fr, tech watch notes included. Last Lighthouse audit: 2026-12-24, on production (100/100/100, SEO 92: see §3).
 
 ## 1. Content
 
@@ -34,10 +34,12 @@ Status as of 2026-12-08: content reviewed, Playwright tests and CI green on ever
 - [x] nginx without root (security review, point 4): user 101, port 8080, read-only filesystem; documented in `docs/DEPLOY.md` (2026-12-08).
 - [ ] Once online:
   - [ ] through the reverse proxy: `tests/image/smoke.sh https://florentalbert.fr` (codes, redirects, headers), plus HSTS and the `http://` / `www.` redirects;
-  - [ ] share preview with LinkedIn Post Inspector;
-  - [ ] structured data with Google's Rich Results Test;
+  - [x] share preview with LinkedIn Post Inspector (2026-12-24): image, title, description and canonical URL correct;
+  - [x] structured data with Google's Rich Results Test (2026-12-24): valid `ProfilePage` on `/`; nothing detected on `/a-propos` and `/veille`, as expected (`AboutPage` and `Blog` have no rich result);
   - [ ] Search Console: register the site and submit `sitemap-index.xml`;
-  - [ ] Lighthouse on production.
+  - [x] Lighthouse 13.9.1 on production (2026-12-24), `/`, `/veille`, `/a-propos`, `/mentions-legales`, mobile and desktop: performance, accessibility and best practices 100, SEO 92. The only SEO failure is a false positive: the CSP (`default-src 'none'`, no `connect-src`) stops Lighthouse from fetching `robots.txt`, which is valid;
+  - [x] `connect-src 'self'` added to the CSP (2026-12-24) to clear that false positive;
+  - [ ] after the next deployment: run Lighthouse again and check SEO is back to 100.
 
 ## 4. To check manually
 
