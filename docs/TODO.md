@@ -6,7 +6,7 @@ Status as of 2026-12-24: content reviewed, Playwright tests and CI green on ever
 
 - [x] E-mail, photo, CV, GitHub and LinkedIn URLs, tech watch sources.
 - [x] Content review of 2026-12-07: hero, expertises, À propos intro and principles, Veille page, footer.
-- [x] Mentions légales: personal site, no publisher address (LCEN art. 6-III-2, decision of 2026-12-03); personal data (no cookie, no analytics, server logs, e-mail; log retention not stated).
+- [x] Mentions légales: personal site, no publisher address (LCEN art. 6-III-2, decision of 2026-12-03); personal data (no cookie, no analytics, server logs, e-mail; log retention not stated; security service receiving suspicious IP addresses named, 2026-12-24).
 - [x] Mentions légales, host: OVH SAS (the VPS is at OVH), 2 rue Kellermann, 59100 Roubaix, +33 9 72 10 10 07. Phone confirmed on 2026-12-07 in the RIPE database (organisation ORG-OS3-RIPE, holder of OVH's AS16276) and in OVH's RDAP record for ovh.com.
 
 ## 2. Tests
