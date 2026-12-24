@@ -124,7 +124,7 @@ Defined in `docs/deploy/nginx.conf`, checked by `tests/image/smoke.sh`.
 
 | Header | Value | Purpose |
 |---|---|---|
-| `Content-Security-Policy` | `default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` | only the site's own images and styles load; no script, no form, no framing |
+| `Content-Security-Policy` | `default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` | only the site's own images and styles load; no script, no form, no framing. `connect-src 'self'` is not used by the site: it lets Lighthouse fetch `robots.txt` from the page |
 | `X-Content-Type-Options` | `nosniff` | browsers trust the declared content type |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | other sites only see the domain, not the full URL |
 | `X-Frame-Options` | `DENY` | no framing, for older browsers (`frame-ancestors` for current ones) |

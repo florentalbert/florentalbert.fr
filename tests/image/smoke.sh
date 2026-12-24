@@ -37,7 +37,7 @@ check /%2F%2Fevil.com "404 "
 check /%2f/evil.com/ "404 "
 
 for path in / /page-inexistante; do
-  header "$path" "Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  header "$path" "Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   header "$path" "X-Content-Type-Options: nosniff"
   header "$path" "Referrer-Policy: strict-origin-when-cross-origin"
   header "$path" "X-Frame-Options: DENY"
