@@ -153,6 +153,7 @@ To read the digest of a tag without the run summary: `docker buildx imagetools i
 ## 8. Updating
 
 - **nginx patches and security rebuilds:** Dependabot proposes a pull request (tag and digest in the `Dockerfile`). The **Image** job checks the new image; merge when green.
+- **Vulnerability alerts:** the weekly **Image scan** workflow reports serious flaws that have a fix in Security › Code scanning. The fix usually comes with the next nginx rebuild (Dependabot pull request, delayed by the 7-day cooldown; update the digest by hand if urgent). Merge, redeploy (§7): the alert closes itself at the next scan. The scan covers the image tagged `main` on GHCR: if the server was not redeployed, it may run an older one. GitHub disables scheduled workflows after 60 days without activity in the repository: re-enable it in the Actions tab.
 - **Next stable branch** (1.32, 1.34…: even minors; odd minors are nginx's mainline, ignored by Dependabot): by hand. Update the tag and the digest in the `Dockerfile` (`docker buildx imagetools inspect nginx:<tag>` gives the digest), run `npm run test:image`, open a pull request.
 - **Changing `nginx.conf` or the `Dockerfile`:** run `npm run test:image`; add a case to `smoke.sh` for any new behaviour.
 

@@ -20,7 +20,8 @@ Status as of 2026-12-24: content reviewed, Playwright tests and CI green on ever
 - [x] Dependabot (`.github/dependabot.yml`, DESIGN.md §13): npm, Docker and GitHub Actions, weekly; the Playwright image follows `@playwright/test`.
 - [ ] Dependabot PR #3, TypeScript 6 → 7 (major): **Tests** fails at `npm ci`, most likely because `@astrojs/check` 0.9.12 only accepts TypeScript 5 or 6. Waiting for a compatible release.
 - [x] Dependabot PR #7, `actions/download-artifact` 7.0.0 → 8.0.2: merged (2026-12-08).
-- [ ] Later, maybe: weekly Trivy scan of the published image (report in GitHub's Security tab, non-blocking); then split the **Image** job into build + parallel test jobs.
+- [x] Weekly Trivy scan of the published image (`.github/workflows/image-scan.yml`, DESIGN.md §13), non-blocking, report in Security › Code scanning (2026-12-24).
+- [ ] After the merge: run **Image scan** once by hand and check the report in the Security tab.
 
 ## 3. Deployment (OVH VPS-1)
 
