@@ -21,7 +21,7 @@ merge to main ─► Tests ──► Image (build + HTTP checks) ──► Publi
 
 | | |
 |---|---|
-| Base | `nginx:1.30.8-alpine3.24-slim`, pinned by digest in the `Dockerfile` |
+| Base | `nginx:1.30.9-alpine3.24-slim`, pinned by digest in the `Dockerfile` |
 | Why `-slim` | no optional modules (xslt, njs, geoip, image filter) and fewer packages: fewer CVEs and less attack surface |
 | Content | the site (`dist/` → `/usr/share/nginx/html/`) and `docs/deploy/nginx.conf` (→ `/etc/nginx/conf.d/default.conf`); the default nginx pages are removed |
 | Not inside | source code, `.git`, `node_modules`, tests, docs, secrets: `.dockerignore` denies everything except `dist/` and the nginx config |
@@ -99,9 +99,9 @@ If the reverse proxy runs in a container on the same Docker network, drop `ports
 The reverse proxy terminates HTTPS and forwards to the container. It must:
 
 - forward to port **8080** of the container (not 80);
-- redirect `http://` and `https://www.florentalbert.fr` to `https://florentalbert.fr` with a 301;
+- redirect `http://` and `https://www.florentalbert.fr` to `https://florentalbert.fr` with a permanent redirect: 301 or 308 (Traefik answers 301 to `GET` and 308 to other methods, `curl -I` included);
 - add **HSTS**, since it is the one serving HTTPS: `Strict-Transport-Security: max-age=31536000` (add `includeSubDomains` only if every subdomain is served over HTTPS);
-- pass the request path **unchanged** (no decoding or normalization): nginx's redirect rules and the open redirect guard rely on the raw path;
+- not decode the request path. Merging duplicate slashes (`//` → `/`) is fine: Traefik does it by default (`sanitizePath`, to keep enabled). `//evil.com/x.html` then gives a 301 to `/evil.com/x`, on this site, instead of nginx's 404: `smoke.sh` run against production reports that single, harmless failure;
 - not add the security headers below a second time: nginx already sends them on every response;
 - limit the retention of its own access logs (IP addresses), like the container's (§3, "Log retention").
 
